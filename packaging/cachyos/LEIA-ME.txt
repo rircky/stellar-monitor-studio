@@ -1,0 +1,49 @@
+STELLAR MONITOR STUDIO 1.0.0 PARA CACHYOS
+
+1. Extraia o arquivo do instalador.
+2. Feche as janelas antigas do Studio. Para atualizar o visor agora,
+   conecte o ESP32 já identificado pelo Stellar Monitor Studio.
+3. Na pasta extraída, execute como seu usuário normal:
+
+       bash instalar.sh
+
+O pacman instala o aplicativo e resolve as dependências nos repositórios
+já configurados. O instalador usa sudo só nessa etapa. Depois, abra
+Stellar Monitor Studio no menu de aplicativos. O menu também tem a ação
+Manual do usuário. O terminal não é necessário para abrir o Studio.
+
+O instalador importa temas, animações, fontes, aparência e a programação
+da versão anterior identificada pelo serviço do visor. Para indicar outra
+instalação anterior, use um caminho completo:
+
+    bash instalar.sh --migrar-de "/caminho/da/versao/anterior"
+
+Mantenha a versão anterior até clicar em Enviar ao Visor na nova versão.
+Esse primeiro envio associa o serviço em segundo plano ao novo caminho.
+Os dados pessoais ficam no diretório de dados XDG do usuário.
+
+FIRMWARE E BACKUP
+
+Quando o ESP32 aprovado estiver conectado e acessível, o instalador
+oferece a atualização como parte da instalação. Para autorizá-la já
+na chamada do instalador, use --com-firmware. Use --sem-firmware para
+instalar só o aplicativo e as dependências.
+
+A atualização lê e confere os 4 MiB da flash antes de qualquer gravação.
+Em seguida grava e verifica somente app0, preservando a tabela de
+partições e a animação gravada. Se o mesmo firmware estiver presente,
+reaproveita a gravação. Se a gravação falhar, tenta restaurar app0 a partir
+do backup verificado. O backup é do firmware que estiver no visor no
+momento da instalação. Os backups antigos continuam nas suas pastas.
+
+Backup:
+    ${XDG_STATE_HOME:-$HOME/.local/state}/stellar-monitor-studio/firmware-backups/
+
+Para atualizar o firmware depois, com o visor conectado:
+    stellar-monitor-studio --atualizar-firmware
+
+Para abrir o PDF manualmente:
+    stellar-monitor-studio --manual
+
+O pacote do aplicativo usa o firmware StellarReceiver V0.7.8.
+Na primeira instalação, cadastre o visor em Dispositivo → Conexão → Cadastrar ESP32.

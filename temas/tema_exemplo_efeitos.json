@@ -1,0 +1,131 @@
+{
+  "version": 2,
+  "background": "#101820",
+  "show_grid": false,
+  "snap_grid": false,
+  "objects": [
+    {
+      "type": "arc",
+      "x": 120,
+      "y": 120,
+      "size": 110,
+      "width": 6,
+      "start": 135,
+      "end": 45,
+      "color": "#25d6af",
+      "gauge_enabled": true,
+      "gauge_metric": "CPU temperatura",
+      "gauge_min": "20",
+      "gauge_max": "80",
+      "track": "#34434c",
+      "glow_enabled": true,
+      "glow_mode": "Interno",
+      "glow_spread": 10,
+      "glow_intensity": 70,
+      "conditional_enabled": true,
+      "glow_dynamic": true,
+      "glow_metric": "CPU temperatura",
+      "glow_min": "35",
+      "glow_max": "55",
+      "glow_at_min": 20,
+      "glow_at_max": 100
+    },
+    {
+      "type": "text",
+      "text": "AMD BC250",
+      "x": 120,
+      "y": 48,
+      "size": 16,
+      "font": "DejaVuSans-Bold.ttf",
+      "color": "#25d6af"
+    },
+    {
+      "type": "metric",
+      "metric": "CPU temperatura",
+      "x": 120,
+      "y": 88,
+      "size": 34,
+      "font": "DejaVuSans-Bold.ttf",
+      "color": "#ffffff",
+      "decimals": "1",
+      "unit_mode": "Resumida",
+      "conditional_enabled": true,
+      "conditional_target": "Cor",
+      "blink_enabled": true,
+      "blink_metric": "CPU temperatura",
+      "blink_condition": "Maior ou igual",
+      "blink_threshold": "55",
+      "blink_hz": "1"
+    },
+    {
+      "type": "text",
+      "text": "CPU TEMP",
+      "x": 120,
+      "y": 111,
+      "size": 12,
+      "color": "#a8b7c5"
+    },
+    {
+      "type": "text",
+      "text": "GPU USO",
+      "x": 85,
+      "y": 144,
+      "size": 12,
+      "color": "#a8b7c5"
+    },
+    {
+      "type": "metric",
+      "metric": "GPU uso",
+      "x": 159,
+      "y": 144,
+      "size": 14,
+      "color": "#ffffff",
+      "decimals": "0",
+      "unit_mode": "Resumida"
+    },
+    {
+      "type": "bar",
+      "x": 120,
+      "y": 160,
+      "width": 128,
+      "height": 7,
+      "color": "#25d6af",
+      "track": "#34434c",
+      "gauge_enabled": true,
+      "gauge_metric": "GPU uso",
+      "gauge_min": "0",
+      "gauge_max": "100"
+    },
+    {
+      "type": "text",
+      "text": "RAM USO",
+      "x": 85,
+      "y": 182,
+      "size": 12,
+      "color": "#a8b7c5"
+    },
+    {
+      "type": "metric",
+      "metric": "RAM uso",
+      "x": 159,
+      "y": 182,
+      "size": 14,
+      "color": "#ffffff",
+      "decimals": "0",
+      "unit_mode": "Resumida"
+    },
+    {
+      "type": "bar",
+      "x": 120,
+      "y": 198,
+      "width": 100,
+      "height": 7,
+      "color": "#25d6af",
+      "track": "#34434c",
+      "gauge_enabled": true,
+      "gauge_metric": "RAM uso",
+      "gauge_min": "0",
+      "gauge_max": "100"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+STELLAR MONITOR STUDIO
+GUIA DE ANIMAÇÕES PARA O VISOR CIRCULAR • V0.7.10
+
+1. CRIE O ARQUIVO
+
+• Exporte um GIF animado ou WebP animado com pelo menos dois quadros.
+  Coloque o arquivo nesta pasta (animes/) ou importe pelo Studio.
+  MP4, PNG e GIF estático não podem ser importados como animação.
+
+• Use uma tela quadrada de 240 × 240 pixels. Mantenha texto, logotipo
+  e movimento principal dentro do círculo central de cerca de 180 px
+  de diâmetro. O visor recorta os cantos, e os detalhes finos ficam
+  menos legíveis após a redução.
+
+• Para o primeiro teste, faça um loop de 2 a 4 segundos a 8–12 FPS
+  no arquivo de origem. Planeje a passagem do último quadro para o
+  primeiro como parte do movimento. Fundo escuro uniforme, poucas
+  cores e movimento concentrado ajudam a compactação. Granulação,
+  vídeo fotográfico, muito brilho variável e movimento de tela cheia
+  tendem a aumentar o pacote. A transparência aparece sobre preto.
+
+2. MEÇA O TAMANHO ANTES DE GRAVAR
+
+No Studio, importe o arquivo em Biblioteca → Animações. Em Visor →
+Programação, selecione-o e clique em Calcular tamanho.
+Comece em 120 × 120 a 8 FPS.
+
+• A reprodução local aceita 60, 80, 120 ou 240 pixels de lado e
+  amostragem de 1 a 30 FPS. Tamanhos menores são ampliados para o
+  visor de 240 × 240. FPS de amostragem e FPS exibidos podem diferir.
+  O exemplo Stellar BC250, preparado a 8 FPS, rodou a cerca de 7 FPS
+  no teste físico sem envio contínuo por USB.
+
+• O limite é de 598.000 bytes para o pacote convertido. O tamanho
+  informado nas propriedades do GIF não determina se ele cabe.
+  O Studio converte os quadros para RGB565 e compacta áreas de cor
+  repetida. Quadros consecutivos iguais compartilham o mesmo espaço.
+  Sem compactação, 120 × 120 a 8 FPS comporta cerca de 2,5 segundos.
+
+• Se passar do limite, tente 80 × 80 mantendo 8 FPS para preservar
+  o movimento. Para priorizar os detalhes, tente 120 × 120 a 5 FPS.
+  Você também pode encurtar o loop ou simplificar o fundo e os efeitos.
+  Meça de novo após cada mudança.
+
+Exemplos de 4 segundos incluídos na pasta, com tamanhos convertidos:
+
+  01-arcade.gif           120 × 120, 8 FPS    552.056 bytes
+  02-bc250-circuito.gif   120 × 120, 5 FPS    529.264 bytes
+  02-bc250-circuito.gif    80 × 80,  8 FPS    410.004 bytes
+  03-stellar-bc250.gif    120 × 120, 8 FPS    503.604 bytes
+
+3. ESCOLHA COMO EXIBIR
+
+• Na aba Visor → Programação, escolha tema, animação, durações,
+  resolução e FPS. Calcular tamanho mostra o espaço necessário.
+  Enviar ao Visor grava a animação se for diferente da que já está
+  no ESP32, aplica o tema e inicia o ciclo com os tempos escolhidos.
+
+• Gravar animação no ESP32 troca somente o clipe. Há uma animação
+  local ativa por vez, reproduzida pelo ESP32. O PC transmite as
+  informações. Se as atualizações pararem e o visor continuar
+  alimentado, o firmware pode reproduzir a animação local sozinho.
+
+4. PROMPT PARA COPIAR EM UMA IA
+
+Troque as partes entre colchetes pela sua ideia.
+
+--- INÍCIO DO PROMPT ---
+Crie uma animação gráfica moderna para o visor circular Stellar
+Monitor, com o tema [DESCREVA O TEMA] e nas cores [PALETA DE 3 A 5
+CORES]. Use tela quadrada de 240 × 240 pixels, fundo escuro uniforme
+e alto contraste. Mantenha o assunto e o texto opcional [TEXTO OU
+“SEM TEXTO”] no círculo central de 180 pixels de diâmetro. Deixe os
+cantos livres. Use formas grandes e contornos legíveis.
+
+Faça um loop contínuo de 4 segundos a 12 FPS. Anime [DESCREVA O
+MOVIMENTO] com ritmo suave, sem cortes de câmera ou saltos na emenda
+do loop. Mantenha a maior parte do fundo parada. Evite granulação,
+texturas fotográficas, flashes, degradês animados em tela cheia,
+partículas em excesso e texto pequeno. Entregue um GIF animado
+em loop, sem áudio e sem bordas externas. Vou converter o arquivo
+para 120 × 120 a 8 FPS no Studio, então preserve a legibilidade
+nessa resolução.
+--- FIM DO PROMPT ---
+
+Se a IA só entregar vídeo, exporte ou converta o trecho para GIF
+animado ou WebP animado antes de importar. Confira o formato, o
+loop e o tamanho final no Studio. A medição do Studio é o teste
+que determina se o arquivo convertido cabe no ESP32.

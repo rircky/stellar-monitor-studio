@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Stellar Monitor Studio
+Comment=Crie temas e programe o visor circular do ESP32
+Exec=stellar-monitor-studio
+Icon=stellar-monitor-studio
+Terminal=false
+Categories=Utility;
+Actions=Manual;
+
+[Desktop Action Manual]
+Name=Manual do usuário
+Exec=stellar-monitor-studio --manual

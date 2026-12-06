@@ -1,0 +1,360 @@
+{
+  "pack": "Stellar Theme Collection",
+  "version": "1.0",
+  "schema": 2,
+  "reference_studio": "0.5.1",
+  "resolution": [
+    240,
+    240
+  ],
+  "preview_values": {
+    "CPU temperatura": "46.6 °C",
+    "GPU temperatura": "44.0 °C",
+    "CPU uso": "32 %",
+    "GPU uso": "48 %",
+    "RAM": "8.2 GB",
+    "Núcleos ativos": "6",
+    "SSD temperatura": "39 °C",
+    "FPS": "60",
+    "Relógio": "19:54",
+    "Consumo": "75 W",
+    "CPU frequência": "3.5 GHz",
+    "GPU frequência": "1.6 GHz",
+    "RAM uso": "51 %",
+    "RAM total": "16.0 GiB",
+    "RAM disponível": "7.8 GiB",
+    "SSD uso": "42 %",
+    "SSD livre": "250.0 GiB",
+    "Tempo ligado": "02:30:00",
+    "Data": "02/12/2026",
+    "Rede RX": "1.2 MiB/s",
+    "Rede TX": "0.2 MiB/s",
+    "Ventoinha": "1200 RPM"
+  },
+  "themes": [
+    {
+      "id": "minimal_dark",
+      "name": "Minimal Dark",
+      "category": "Minimalistas",
+      "description": "Tipografia ampla, hierarquia vertical e temperaturas sem distrações.",
+      "theme": "themes/minimal_dark.json",
+      "preview": "previews/minimal_dark.png",
+      "rgb565": "rgb565/minimal_dark.png",
+      "metrics": [
+        "CPU temperatura",
+        "GPU temperatura"
+      ],
+      "sha256": "a00385b6c6056a9295d48e9eea9b3a37ba7c4a2f9e5dc434818ed48125164369"
+    },
+    {
+      "id": "minimal_light",
+      "name": "Minimal Light",
+      "category": "Minimalistas",
+      "description": "Painel claro, duas temperaturas lado a lado e memória em barra.",
+      "theme": "themes/minimal_light.json",
+      "preview": "previews/minimal_light.png",
+      "rgb565": "rgb565/minimal_light.png",
+      "metrics": [
+        "CPU temperatura",
+        "GPU temperatura",
+        "RAM uso",
+        "Relógio"
+      ],
+      "sha256": "e61d42ac05f795602c19a84f0ae97c77f5217d1d8ce01ee16643a7cd31464d50"
+    },
+    {
+      "id": "mono_graphite",
+      "name": "Mono Graphite",
+      "category": "Minimalistas",
+      "description": "Monoespaçado, quatro leituras e pequenas divisórias em grafite.",
+      "theme": "themes/mono_graphite.json",
+      "preview": "previews/mono_graphite.png",
+      "rgb565": "rgb565/mono_graphite.png",
+      "metrics": [
+        "CPU temperatura",
+        "GPU temperatura",
+        "CPU uso",
+        "GPU uso"
+      ],
+      "sha256": "5063f1d9f04b4fef39e40978790f712451913b89f6ae0d95aac2b0a68900b156"
+    },
+    {
+      "id": "soft_cyan",
+      "name": "Soft Cyan",
+      "category": "Minimalistas",
+      "description": "Arco fino, ciano suave e barras de carga discretas.",
+      "theme": "themes/soft_cyan.json",
+      "preview": "previews/soft_cyan.png",
+      "rgb565": "rgb565/soft_cyan.png",
+      "metrics": [
+        "CPU temperatura",
+        "GPU temperatura",
+        "CPU uso",
+        "GPU uso"
+      ],
+      "sha256": "bf62d8886623ac1ac459c55b0d87c7ebd91b017d7c15cdc2b35ab4609a93f657"
+    },
+    {
+      "id": "neon_tech_blue",
+      "name": "Neon Tech Blue",
+      "category": "Tecnológicos",
+      "description": "Aro de CPU iluminado e painel de GPU/RAM.",
+      "theme": "themes/neon_tech_blue.json",
+      "preview": "previews/neon_tech_blue.png",
+      "rgb565": "rgb565/neon_tech_blue.png",
+      "metrics": [
+        "CPU temperatura",
+        "GPU temperatura",
+        "RAM uso"
+      ],
+      "sha256": "bef7b7effdece05cd98eaa71f6cb592918187a66c4a52d212119489ce9a131db"
+    },
+    {
+      "id": "neon_tech_green",
+      "name": "Neon Tech Green",
+      "category": "Tecnológicos",
+      "description": "Terminal verde com trilhos de utilização e leitura monoespaçada.",
+      "theme": "themes/neon_tech_green.json",
+      "preview": "previews/neon_tech_green.png",
+      "rgb565": "rgb565/neon_tech_green.png",
+      "metrics": [
+        "CPU temperatura",
+        "GPU temperatura",
+        "CPU uso",
+        "GPU uso",
+        "RAM uso"
+      ],
+      "sha256": "937ec78a6a514b571d9ace717f0cd3b39d1a4306fab88b8920dc91d40d453804"
+    },
+    {
+      "id": "cyber_red",
+      "name": "Cyber Red",
+      "category": "Tecnológicos",
+      "description": "Vermelho e grafite com duas barras verticais de carga.",
+      "theme": "themes/cyber_red.json",
+      "preview": "previews/cyber_red.png",
+      "rgb565": "rgb565/cyber_red.png",
+      "metrics": [
+        "CPU uso",
+        "GPU uso",
+        "CPU temperatura",
+        "GPU temperatura",
+        "RAM uso"
+      ],
+      "sha256": "9aaa232356523949851e80088abb585a7d38fd0bbe2e0c6b695f96e5fe732e03"
+    },
+    {
+      "id": "purple_matrix",
+      "name": "Purple Matrix",
+      "category": "Tecnológicos",
+      "description": "Anéis segmentados em violeta e magenta, com duas temperaturas e relógio.",
+      "theme": "themes/purple_matrix.json",
+      "preview": "previews/purple_matrix.png",
+      "rgb565": "rgb565/purple_matrix.png",
+      "metrics": [
+        "CPU temperatura",
+        "GPU temperatura",
+        "Relógio",
+        "RAM uso"
+      ],
+      "sha256": "871ee8914e630f56d3d777a2d75bccf7de909d31558e49fe011ce9b289a608de"
+    },
+    {
+      "id": "bc250_gaming",
+      "name": "BC250 Gaming",
+      "category": "Gamer / performance",
+      "description": "Identidade BC250, temperaturas em destaque e carga CPU/GPU.",
+      "theme": "themes/bc250_gaming.json",
+      "preview": "previews/bc250_gaming.png",
+      "rgb565": "rgb565/bc250_gaming.png",
+      "metrics": [
+        "CPU uso",
+        "GPU uso",
+        "CPU temperatura",
+        "GPU temperatura"
+      ],
+      "sha256": "0189d0d94690f81c58e435f27b3d68cf701d997dc33205a4d6a2bde833a32a2c"
+    },
+    {
+      "id": "turbo_orange",
+      "name": "Turbo Orange",
+      "category": "Gamer / performance",
+      "description": "Mostrador estilo velocímetro com CPU em destaque.",
+      "theme": "themes/turbo_orange.json",
+      "preview": "previews/turbo_orange.png",
+      "rgb565": "rgb565/turbo_orange.png",
+      "metrics": [
+        "CPU temperatura",
+        "GPU temperatura",
+        "GPU uso"
+      ],
+      "sha256": "605fd6571685f34f43ac2b292e8b4bb8bb2a6573be4497a89a2d24d44fcc6c22"
+    },
+    {
+      "id": "volt_yellow",
+      "name": "Volt Yellow",
+      "category": "Gamer / performance",
+      "description": "Amarelo elétrico, duplo sensor e indicadores de utilização em degraus.",
+      "theme": "themes/volt_yellow.json",
+      "preview": "previews/volt_yellow.png",
+      "rgb565": "rgb565/volt_yellow.png",
+      "metrics": [
+        "CPU temperatura",
+        "GPU temperatura",
+        "CPU uso",
+        "GPU uso",
+        "RAM uso"
+      ],
+      "sha256": "24bc4e97e44910290627cb61399df39ec3c92cfd33f2788bb3bde96471407f17"
+    },
+    {
+      "id": "rgb_fusion",
+      "name": "RGB Fusion",
+      "category": "Gamer / performance",
+      "description": "Três anéis coloridos independentes e centro compacto.",
+      "theme": "themes/rgb_fusion.json",
+      "preview": "previews/rgb_fusion.png",
+      "rgb565": "rgb565/rgb_fusion.png",
+      "metrics": [
+        "CPU uso",
+        "GPU uso",
+        "RAM uso",
+        "CPU temperatura",
+        "GPU temperatura"
+      ],
+      "sha256": "8384dbf6bdfdb25fccde31e602d1c62d57836d5836ac1f5520403450d0549aee"
+    },
+    {
+      "id": "dual_sensor_pro",
+      "name": "Dual Sensor Pro",
+      "category": "Informativos",
+      "description": "Dois módulos térmicos com suas barras de carga e RAM.",
+      "theme": "themes/dual_sensor_pro.json",
+      "preview": "previews/dual_sensor_pro.png",
+      "rgb565": "rgb565/dual_sensor_pro.png",
+      "metrics": [
+        "CPU temperatura",
+        "GPU temperatura",
+        "CPU uso",
+        "GPU uso",
+        "RAM uso"
+      ],
+      "sha256": "ecacf460dacb84f3f14d0c2d894266ebe03a352a4cec5ae6069c38824b8091c0"
+    },
+    {
+      "id": "system_overview",
+      "name": "System Overview",
+      "category": "Informativos",
+      "description": "Resumo compacto de temperaturas, cargas, memória, SSD e relógio.",
+      "theme": "themes/system_overview.json",
+      "preview": "previews/system_overview.png",
+      "rgb565": "rgb565/system_overview.png",
+      "metrics": [
+        "Relógio",
+        "CPU temperatura",
+        "GPU temperatura",
+        "CPU uso",
+        "GPU uso",
+        "RAM uso",
+        "SSD uso"
+      ],
+      "sha256": "f40191ecd89fe0ed8519330f320fcf6e8678090388545673ad0d73308c49a8a3"
+    },
+    {
+      "id": "industrial_monitor",
+      "name": "Industrial Monitor",
+      "category": "Informativos",
+      "description": "Instrumentação visual: valores térmicos condicionais e carga em barras.",
+      "theme": "themes/industrial_monitor.json",
+      "preview": "previews/industrial_monitor.png",
+      "rgb565": "rgb565/industrial_monitor.png",
+      "metrics": [
+        "CPU temperatura",
+        "GPU temperatura",
+        "CPU uso",
+        "GPU uso",
+        "SSD temperatura"
+      ],
+      "sha256": "36ce48902385162e509f51492306219495f80d25a3947ea685110e466a478a3d"
+    },
+    {
+      "id": "thermal_focus",
+      "name": "Thermal Focus",
+      "category": "Informativos",
+      "description": "Anéis térmicos independentes com cor dependente da temperatura; SSD auxiliar.",
+      "theme": "themes/thermal_focus.json",
+      "preview": "previews/thermal_focus.png",
+      "rgb565": "rgb565/thermal_focus.png",
+      "metrics": [
+        "CPU temperatura",
+        "GPU temperatura",
+        "SSD temperatura"
+      ],
+      "sha256": "8fd73f3ca4be824f9cab93634f42985d87cb8d5b7f776118897bb2fea3d78c2e"
+    },
+    {
+      "id": "ocean_glass",
+      "name": "Ocean Glass",
+      "category": "Premium",
+      "description": "Camadas azul-marinho, aros finos e relógio integrado.",
+      "theme": "themes/ocean_glass.json",
+      "preview": "previews/ocean_glass.png",
+      "rgb565": "rgb565/ocean_glass.png",
+      "metrics": [
+        "CPU temperatura",
+        "Relógio",
+        "GPU temperatura",
+        "RAM uso"
+      ],
+      "sha256": "a0f6f8950ccb6e74c81195779fb4b164919fa60d9edef767ed48de684310f8c4"
+    },
+    {
+      "id": "emerald_pulse",
+      "name": "Emerald Pulse",
+      "category": "Premium",
+      "description": "Aro esmeralda com brilho proporcional à temperatura e módulo de memória.",
+      "theme": "themes/emerald_pulse.json",
+      "preview": "previews/emerald_pulse.png",
+      "rgb565": "rgb565/emerald_pulse.png",
+      "metrics": [
+        "CPU temperatura",
+        "GPU temperatura",
+        "RAM uso"
+      ],
+      "sha256": "4ae8a51b64b05c57db214a4fedc8dd33212f475e897b0bb7dfcbaefba4537390"
+    },
+    {
+      "id": "arctic_white",
+      "name": "Arctic White",
+      "category": "Premium",
+      "description": "Branco gelo, tons frios e dois mostradores independentes.",
+      "theme": "themes/arctic_white.json",
+      "preview": "previews/arctic_white.png",
+      "rgb565": "rgb565/arctic_white.png",
+      "metrics": [
+        "CPU temperatura",
+        "GPU temperatura",
+        "RAM uso",
+        "Relógio"
+      ],
+      "sha256": "9da05893909f77f5a141a09943401e287a0683888cb454e20dbd3afa8d5a9122"
+    },
+    {
+      "id": "stealth_carbon",
+      "name": "Stealth Carbon",
+      "category": "Premium",
+      "description": "Carbono geométrico, detalhes discretos e informação em dois níveis.",
+      "theme": "themes/stealth_carbon.json",
+      "preview": "previews/stealth_carbon.png",
+      "rgb565": "rgb565/stealth_carbon.png",
+      "metrics": [
+        "CPU temperatura",
+        "GPU temperatura",
+        "CPU uso",
+        "GPU uso",
+        "Relógio"
+      ],
+      "sha256": "cae13382526973f1de6bf3c9ad9bcddf964906dd8f6d89f25a9ef3106e680304"
+    }
+  ]
+}

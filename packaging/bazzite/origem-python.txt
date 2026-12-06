@@ -1,0 +1,4 @@
+Python Build Standalone da Astral
+https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.13.18%2B20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz
+sha256:6b9a3ca15bd1a14613d89ad374d7bd2e020e7a5ac7df2ad0159fd10d8605a182
+Pillow, PySerial e esptool foram obtidos na PyPI. As versões estão em componentes-python.txt.

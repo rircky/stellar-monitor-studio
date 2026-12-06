@@ -1,0 +1,91 @@
+{
+  "version": 2,
+  "background": "#0b0d10",
+  "show_grid": false,
+  "snap_grid": false,
+  "objects": [
+    {
+      "type": "text",
+      "x": 120,
+      "y": 34,
+      "visible": true,
+      "locked": false,
+      "text": "THERMAL",
+      "size": 11,
+      "color": "#e9ecef",
+      "font": "DejaVuSans-Bold.ttf"
+    },
+    {
+      "type": "text",
+      "x": 120,
+      "y": 61,
+      "visible": true,
+      "locked": false,
+      "text": "CPU",
+      "size": 11,
+      "color": "#a5adb8",
+      "font": "DejaVuSans.ttf"
+    },
+    {
+      "type": "metric",
+      "x": 120,
+      "y": 94,
+      "visible": true,
+      "locked": false,
+      "metric": "CPU temperatura",
+      "size": 47,
+      "color": "#f6f7f8",
+      "font": "DejaVuSans-Bold.ttf",
+      "decimals": "0",
+      "unit_mode": "Resumida"
+    },
+    {
+      "type": "line",
+      "x": 81,
+      "y": 127,
+      "visible": true,
+      "locked": false,
+      "x2": 159,
+      "y2": 127,
+      "color": "#30363e",
+      "width": 1
+    },
+    {
+      "type": "text",
+      "x": 120,
+      "y": 146,
+      "visible": true,
+      "locked": false,
+      "text": "GPU",
+      "size": 11,
+      "color": "#a5adb8",
+      "font": "DejaVuSans.ttf"
+    },
+    {
+      "type": "metric",
+      "x": 120,
+      "y": 178,
+      "visible": true,
+      "locked": false,
+      "metric": "GPU temperatura",
+      "size": 42,
+      "color": "#f6f7f8",
+      "font": "DejaVuSans-Bold.ttf",
+      "decimals": "0",
+      "unit_mode": "Resumida"
+    },
+    {
+      "type": "ellipse",
+      "x": 120,
+      "y": 211,
+      "visible": true,
+      "locked": false,
+      "width": 4,
+      "height": 4,
+      "fill": "#e9ecef",
+      "outline": "#e9ecef",
+      "stroke": 1,
+      "color": "#e9ecef"
+    }
+  ]
+}

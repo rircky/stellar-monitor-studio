@@ -1,0 +1,126 @@
+{
+  "version": 2,
+  "background": "#232629",
+  "show_grid": false,
+  "snap_grid": false,
+  "objects": [
+    {
+      "type": "text",
+      "x": 120,
+      "y": 35,
+      "visible": true,
+      "locked": false,
+      "text": "TELEMETRY",
+      "size": 11,
+      "color": "#d0d5da",
+      "font": "DejaVuSans-Bold.ttf"
+    },
+    {
+      "type": "text",
+      "x": 120,
+      "y": 58,
+      "visible": true,
+      "locked": false,
+      "text": "CPU TEMP",
+      "size": 10,
+      "color": "#a0a8af",
+      "font": "DejaVuSansMono.ttf"
+    },
+    {
+      "type": "metric",
+      "x": 120,
+      "y": 85,
+      "visible": true,
+      "locked": false,
+      "metric": "CPU temperatura",
+      "size": 35,
+      "color": "#f4f5f6",
+      "font": "DejaVuSansMono.ttf",
+      "decimals": "0",
+      "unit_mode": "Resumida"
+    },
+    {
+      "type": "line",
+      "x": 55,
+      "y": 108,
+      "visible": true,
+      "locked": false,
+      "x2": 185,
+      "y2": 108,
+      "color": "#444a50",
+      "width": 1
+    },
+    {
+      "type": "text",
+      "x": 120,
+      "y": 126,
+      "visible": true,
+      "locked": false,
+      "text": "GPU TEMP",
+      "size": 10,
+      "color": "#a0a8af",
+      "font": "DejaVuSansMono.ttf"
+    },
+    {
+      "type": "metric",
+      "x": 120,
+      "y": 150,
+      "visible": true,
+      "locked": false,
+      "metric": "GPU temperatura",
+      "size": 34,
+      "color": "#f4f5f6",
+      "font": "DejaVuSansMono.ttf",
+      "decimals": "0",
+      "unit_mode": "Resumida"
+    },
+    {
+      "type": "text",
+      "x": 77,
+      "y": 181,
+      "visible": true,
+      "locked": false,
+      "text": "CPU %",
+      "size": 9,
+      "color": "#a0a8af",
+      "font": "DejaVuSansMono.ttf"
+    },
+    {
+      "type": "text",
+      "x": 163,
+      "y": 181,
+      "visible": true,
+      "locked": false,
+      "text": "GPU %",
+      "size": 9,
+      "color": "#a0a8af",
+      "font": "DejaVuSansMono.ttf"
+    },
+    {
+      "type": "metric",
+      "x": 77,
+      "y": 198,
+      "visible": true,
+      "locked": false,
+      "metric": "CPU uso",
+      "size": 17,
+      "color": "#f4f5f6",
+      "font": "DejaVuSansMono.ttf",
+      "decimals": "0",
+      "unit_mode": "Resumida"
+    },
+    {
+      "type": "metric",
+      "x": 163,
+      "y": 198,
+      "visible": true,
+      "locked": false,
+      "metric": "GPU uso",
+      "size": 17,
+      "color": "#f4f5f6",
+      "font": "DejaVuSansMono.ttf",
+      "decimals": "0",
+      "unit_mode": "Resumida"
+    }
+  ]
+}

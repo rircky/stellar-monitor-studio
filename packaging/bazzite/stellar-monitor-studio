@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ $EUID -eq 0 ]]; then
+    echo 'Abra o Stellar Monitor Studio com seu usuário normal.' >&2
+    exit 1
+fi
+base=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+app="$base/app"
+python="$base/python/bin/python3"
+export PATH="$base/python/bin:$PATH:/usr/sbin"
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONNOUSERSITE=1
+unset PYTHONHOME PYTHONPATH
+export STELLAR_STUDIO_DATA
+STELLAR_STUDIO_DATA=$("$python" -c 'import sys; sys.path.insert(0,sys.argv[1]); from app_paths import user_data; print(user_data() / "runtime")' "$app")
+case "${1-}" in
+    --manual) exec xdg-open "$base/manual.pdf" ;;
+    --preparar) shift; exec "$python" "$app/installed_setup.py" "$@" ;;
+    --detectar-esp32)
+        command -v fuser > /dev/null || { echo "fuser indisponível; confira o pacote psmisc." >&2; exit 1; }
+        cd -- "$app"
+        exec "$python" -c 'from devices import expected_device; print(expected_device().alias)'
+        ;;
+    --atualizar-firmware) shift; exec bash "$app/atualizar-firmware.sh" "$@" ;;
+    '') "$python" "$app/installed_setup.py"; exec "$python" "$app/studio.py" ;;
+    *) printf '%s\n' 'Use --manual, --preparar, --detectar-esp32 ou --atualizar-firmware.' >&2; exit 2 ;;
+esac

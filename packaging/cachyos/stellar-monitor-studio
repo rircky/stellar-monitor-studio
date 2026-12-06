@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+app=/usr/lib/stellar-monitor-studio
+if [[ $EUID -eq 0 ]]; then
+    echo 'Abra o Stellar Monitor Studio com seu usuário normal.' >&2
+    exit 1
+fi
+export PYTHONDONTWRITEBYTECODE=1
+export STELLAR_STUDIO_DATA
+STELLAR_STUDIO_DATA=$(/usr/bin/python3 -c 'import sys; from pathlib import Path; sys.path.insert(0,sys.argv[1]); from app_paths import user_data; print(user_data() / "runtime")' "$app")
+case "${1-}" in
+    --manual)
+        exec xdg-open /usr/share/doc/stellar-monitor-studio/manual.pdf ;;
+    --preparar)
+        shift
+        exec /usr/bin/python3 "$app/installed_setup.py" "$@" ;;
+    --detectar-esp32)
+        cd "$app"
+        exec /usr/bin/python3 -c 'from devices import expected_device; print(expected_device().alias)' ;;
+    --atualizar-firmware)
+        shift
+        exec /usr/bin/bash "$app/atualizar-firmware.sh" "$@" ;;
+    '')
+        /usr/bin/python3 "$app/installed_setup.py"
+        exec /usr/bin/python3 "$app/studio.py" ;;
+    *)
+        echo 'Opção inválida. Use --manual, --preparar ou --atualizar-firmware.' >&2
+        exit 2 ;;
+esac

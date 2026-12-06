@@ -1,0 +1,25 @@
+name: Verificações
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependências
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth python3-tk python3-pil python3-pil.imagetk python3-serial fonts-dejavu-core psmisc
+      - name: Temas e protocolo
+        run: |
+          /usr/bin/python3 assets/themes/validar.py --studio .
+          (cd firmware-bin && sha256sum --strict -c SHA256SUMS)
+      - name: Testes funcionais
+        run: |
+          export XDG_DATA_HOME="${RUNNER_TEMP}/stellar-data"
+          export XDG_CONFIG_HOME="${RUNNER_TEMP}/stellar-config"
+          /usr/bin/python3 -c 'from visor_player import ROOT, Profile; Profile().save(ROOT)'
+          xvfb-run -a /usr/bin/python3 -m unittest discover -v

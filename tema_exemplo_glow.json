@@ -1,0 +1,80 @@
+{
+  "version": 2,
+  "background": "#101820",
+  "show_grid": false,
+  "snap_grid": false,
+  "objects": [
+    {
+      "type": "arc",
+      "x": 120,
+      "y": 120,
+      "size": 112,
+      "width": 3,
+      "color": "#25d6af",
+      "start": 0,
+      "end": 359,
+      "glow_enabled": true,
+      "glow_color": "#25d6af",
+      "glow_intensity": 80,
+      "glow_spread": 12,
+      "glow_mode": "Externo",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "type": "text",
+      "text": "AMD BC250",
+      "x": 120,
+      "y": 43,
+      "size": 17,
+      "color": "#25d6af",
+      "font": "DejaVuSans-Bold.ttf",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "type": "metric",
+      "metric": "CPU temperatura",
+      "x": 120,
+      "y": 91,
+      "size": 32,
+      "color": "#ffffff",
+      "font": "DejaVuSans-Bold.ttf",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "type": "text",
+      "text": "CPU",
+      "x": 120,
+      "y": 119,
+      "size": 13,
+      "color": "#25d6af",
+      "font": "DejaVuSans.ttf",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "type": "metric",
+      "metric": "GPU temperatura",
+      "x": 120,
+      "y": 158,
+      "size": 32,
+      "color": "#ffffff",
+      "font": "DejaVuSans-Bold.ttf",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "type": "text",
+      "text": "GPU",
+      "x": 120,
+      "y": 186,
+      "size": 13,
+      "color": "#25d6af",
+      "font": "DejaVuSans.ttf",
+      "visible": true,
+      "locked": false
+    }
+  ]
+}
