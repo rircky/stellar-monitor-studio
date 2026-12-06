@@ -16,6 +16,7 @@ jobs:
       - name: Temas e protocolo
         run: |
           /usr/bin/python3 assets/themes/validar.py --studio .
+          bash firmware/teste-quadros.sh
           (cd firmware-bin && sha256sum --strict -c SHA256SUMS)
       - name: Testes funcionais
         run: |

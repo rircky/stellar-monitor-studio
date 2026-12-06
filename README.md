@@ -4,12 +4,12 @@ Editor de temas e monitor de sensores para o visor circular **GC9A01 de 240 × 2
 
 ## Instalação
 
-A versão **1.0.0** tem o mesmo código para os dois sistemas. Escolha o instalador em **Assets** na [release v1.0.0](https://github.com/rircky/stellar-monitor-studio/releases/tag/v1.0.0). Os links **Source code** da página contêm o projeto para desenvolvimento.
+A versão **1.0.1** tem o mesmo código para os dois sistemas. Escolha o instalador em **Assets** na [release v1.0.1](https://github.com/rircky/stellar-monitor-studio/releases/tag/v1.0.1). Os links **Source code** da página contêm o projeto para desenvolvimento.
 
 | Seu sistema | Arquivo | O que o instalador faz |
 | --- | --- | --- |
-| **CachyOS / Arch Linux** | `stellar-monitor-studio-1.0.0-cachyos.tar.gz` | Instala o pacote e resolve as dependências com o pacman. Usa sudo somente para essa etapa. |
-| **Bazzite x86_64** | `stellar-monitor-studio-1.0.0-bazzite-x86_64.tar.gz` | Instala no perfil do usuário com Python, Tkinter e dependências incluídos. Roda sem sudo e sem adicionar pacotes à imagem do sistema. |
+| **CachyOS / Arch Linux** | `stellar-monitor-studio-1.0.1-cachyos.tar.gz` | Instala o pacote e resolve as dependências com o pacman. Usa sudo somente para essa etapa. |
+| **Bazzite x86_64** | `stellar-monitor-studio-1.0.1-bazzite-x86_64.tar.gz` | Instala no perfil do usuário com Python, Tkinter e dependências incluídos. Roda sem sudo e sem adicionar pacotes à imagem do sistema. |
 
 Extraia o arquivo, abra um terminal na pasta extraída e execute:
 
@@ -17,11 +17,11 @@ Extraia o arquivo, abra um terminal na pasta extraída e execute:
 bash instalar.sh
 ```
 
-Depois, abra **Stellar Monitor Studio** no menu de aplicativos. Na primeira configuração do hardware, conecte o visor e use **Dispositivo → Conexão → Cadastrar ESP32**. Com o firmware compatível instalado, vá para **Visor → Programação**, selecione tema e animação e use **Enviar ao Visor**.
+Depois, abra **Stellar Monitor Studio** no menu de aplicativos. Na primeira configuração do hardware, conecte o visor e use **Dispositivo → Conexão → Cadastrar ESP32**. Com o firmware compatível instalado, vá para **Visor → Programação**, selecione tema e animação e use **Enviar informações e animação**.
 
 - [Instalação passo a passo, cadastro e atualização de firmware](docs/INSTALACAO.md)
-- [Manual do usuário em PDF](docs/Manual-Stellar-Monitor-Studio-v1.0.0.pdf)
-- [Notas da versão 1.0.0](docs/RELEASE-1.0.0.md)
+- [Manual do usuário em PDF](docs/Manual-Stellar-Monitor-Studio-v1.0.1.pdf)
+- [Notas da versão 1.0.1](docs/RELEASE-1.0.1.md)
 
 ## Recursos
 

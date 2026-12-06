@@ -23,7 +23,7 @@ done
 
 runtime="$bundle/payload/python/bin/python3"
 data=$("$runtime" -c 'import sys; sys.path.insert(0,sys.argv[1]); from app_paths import user_data; print(user_data().parent)' "$bundle/payload/app")
-target="$data/stellar-monitor-studio/bazzite/1.0.0"
+target="$data/stellar-monitor-studio/bazzite/1.0.1"
 mkdir -p -- "$(dirname -- "$target")"
 if [[ -e "$target" ]]; then
     if [[ ! -f "$target/.sha256" ]] || ! cmp -s "$target/.sha256" "$bundle/SHA256SUMS"; then

@@ -10,6 +10,10 @@ class ReceiverIdleTimeout(TimeoutError):
     """The firmware reports that it discarded a partial frame."""
 
 
+class ReceiverFrameRejected(RuntimeError):
+    """The receiver rejected this frame without displaying it."""
+
+
 class FrameSender:
     """Envia um quadro por vez e só confirma o ACK da sequência esperada.
 
@@ -18,15 +22,20 @@ class FrameSender:
     linha completa em bytes, ou b'' quando o prazo se esgota.
     """
 
-    def __init__(self, write_packet, read_line, *, initial_sequence=1):
+    def __init__(self, write_packet, read_line, *, initial_sequence=1, compact=False):
         self._write_packet = write_packet
         self._read_line = read_line
         self._next_sequence = initial_sequence
         self._failed = False
+        self._compact = compact
         self._lock = Lock()
 
+    @property
+    def compact(self):
+        return self._compact
+
     def send(self, image, *, timeout):
-        return self._send(lambda sequence: (sequence, encode(image, sequence)), timeout)
+        return self._send(lambda sequence: (sequence, encode(image, sequence, compact=self._compact)), timeout)
 
     def send_encoded(self, packet, *, timeout):
         sequence, _ = decode(packet)
@@ -72,7 +81,7 @@ class FrameSender:
                 if line == b'ERR TIMEOUT' or line.startswith(b'ERR TIMEOUT '):
                     raise ReceiverIdleTimeout(line.decode('ascii', errors='replace'))
                 if line in errors or line.startswith(b'READY STF1 '):
-                    raise RuntimeError(line.decode('ascii', errors='replace'))
+                    raise ReceiverFrameRejected(line.decode('ascii', errors='replace'))
             raise TimeoutError(f'ACK STF1 ausente para o quadro {sequence}')
         finally:
             self._lock.release()

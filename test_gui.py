@@ -294,6 +294,8 @@ def test_visor_programming():
         Profile('tema_exemplo_indicadores.json', 15, 8).save(previous)
         with (patch('visor_dialog.ROOT', library),
               patch('visor_migration.service_project', return_value=previous),
+              patch('visor_dialog.registered_alias', return_value='/dev/serial/by-id/registered-esp32'),
+              patch('devices.expected_device'),
               patch('animation_upload.install_for_programming', return_value=('19d50cca', True)) as install,
               patch('visor_service.status', return_value='inactive'),
               patch('visor_service.activate') as activate):
@@ -306,7 +308,14 @@ def test_visor_programming():
             dialog.theme.set('tema_exemplo_glow.json')
             assert dialog.theme_preview.image is not first_preview
             assert '→  Animação local (8 s)' in dialog.sequence.cget('text')
-            assert dialog.buttons[0].cget('text') == 'Enviar ao Visor'
+            assert dialog.buttons[0].cget('text') == 'Enviar informações e animação'
+            with (patch('visor_dialog.registered_alias', return_value=None),
+                  patch('visor_dialog.messagebox.showinfo') as hint,
+                  patch.object(dialog, 'show_devices') as show_devices):
+                dialog.buttons[0].invoke()
+                hint.assert_called_once()
+                show_devices.assert_called_once()
+                install.assert_not_called()
             dialog.buttons[0].invoke()
             deadline = monotonic() + 2
             while dialog.buttons[0].instate(['disabled']) and monotonic() < deadline:
@@ -532,9 +541,7 @@ def test_visor_inline_animation_tools():
         assert dialog.measure_button.instate(['!disabled'])
 
     with (patch('visor_dialog.identify_local_animation', return_value=('03-stellar-bc250.gif', '19d50cca')),
-          patch('visor_dialog.pack', return_value=(package, 1250)) as pack,
-          patch('visor_dialog.temporarily_pause', side_effect=lambda action: action()),
-          patch('visor_dialog.upload_source', return_value='19d50cca') as upload):
+          patch('visor_dialog.pack', return_value=(package, 1250)) as pack):
         app.show_visor_programming()
         root.update()
         dialog = app.visor_program
@@ -553,15 +560,12 @@ def test_visor_inline_animation_tools():
         pack.assert_not_called()
         dialog.fps.set('10')
         dialog.measure_button.invoke()
-        assert dialog.install_button.instate(['disabled'])
+        assert dialog.buttons[0].instate(['disabled'])
         wait_for_tool(dialog)
         assert '1.25 s' in dialog.animation_feedback.cget('text')
         assert pack.call_args.args[0].name == '01-arcade.gif'
         assert pack.call_args.kwargs == {'size': 120, 'fps': 10}
-        dialog.install_button.invoke()
-        wait_for_tool(dialog)
-        assert 'gravada no ESP32' in dialog.animation_feedback.cget('text')
-        assert upload.call_args.args[1].name == '01-arcade.gif'
+        assert not hasattr(dialog, 'install_button')
         assert not any(isinstance(child, tk.Toplevel) for child in root.winfo_children())
         app.visor_tabs.select(app.frame_window)
         root.update()

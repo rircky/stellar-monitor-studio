@@ -57,7 +57,9 @@ class ServiceTest(unittest.TestCase):
                 trace.append(('activate', Profile.load(root)))
                 raise RuntimeError('Sem confirmação')
 
-            with (patch('animation_pack.pack', return_value=(b'package', 2000)) as prepare,
+            with (patch.dict('os.environ', XDG_RUNTIME_DIR=directory),
+                  patch('devices.expected_device'),
+                  patch('animation_pack.pack', return_value=(b'package', 2000)) as prepare,
                   patch('animation_upload.install_for_programming', return_value=('19d50cca', True)),
                   patch('animation_upload.record_source'),
                   patch('visor_service.status', return_value='active'),

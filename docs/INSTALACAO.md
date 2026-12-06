@@ -2,7 +2,7 @@
 
 ## 1. Identifique seu sistema
 
-Baixe o arquivo apropriado em **Assets** na [release v1.0.0](https://github.com/rircky/stellar-monitor-studio/releases/tag/v1.0.0). Extraia o conteúdo antes de iniciar. Você pode conferir o arquivo baixado com o `SHA256SUMS` publicado na release:
+Baixe o arquivo apropriado em **Assets** na [release v1.0.1](https://github.com/rircky/stellar-monitor-studio/releases/tag/v1.0.1). Extraia o conteúdo antes de iniciar. Você pode conferir o arquivo baixado com o `SHA256SUMS` publicado na release:
 
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS
@@ -10,11 +10,11 @@ sha256sum --ignore-missing -c SHA256SUMS
 
 ### CachyOS ou Arch Linux
 
-Use **stellar-monitor-studio-1.0.0-cachyos.tar.gz**. Abra um terminal na pasta extraída e rode `bash instalar.sh`. O assistente chama o pacman para instalar o pacote e as dependências nos repositórios configurados. A senha do administrador só é necessária nessa etapa. Depois, procure **Stellar Monitor Studio** no menu.
+Use **stellar-monitor-studio-1.0.1-cachyos.tar.gz**. Abra um terminal na pasta extraída e rode `bash instalar.sh`. O assistente chama o pacman para instalar o pacote e as dependências nos repositórios configurados. A senha do administrador só é necessária nessa etapa. Depois, procure **Stellar Monitor Studio** no menu.
 
 ### Bazzite x86_64
 
-Use **stellar-monitor-studio-1.0.0-bazzite-x86_64.tar.gz**. Entre no **modo Desktop**, abra um terminal na pasta extraída e rode `bash instalar.sh`. Python, Tkinter, Pillow, PySerial e esptool acompanham o instalador. O aplicativo fica no diretório de dados do seu usuário e aparece no menu do modo Desktop. Faça essa instalação sem sudo.
+Use **stellar-monitor-studio-1.0.1-bazzite-x86_64.tar.gz**. Entre no **modo Desktop**, abra um terminal na pasta extraída e rode `bash instalar.sh`. Python, Tkinter, Pillow, PySerial e esptool acompanham o instalador. O aplicativo fica no diretório de dados do seu usuário e aparece no menu do modo Desktop. Faça essa instalação sem sudo.
 
 ## 2. Cadastre seu visor
 
@@ -26,7 +26,7 @@ O cadastro identifica a interface USB. A atualização também confere no dispos
 
 ## 3. Firmware e backup
 
-Se o firmware StellarReceiver V0.7.8 compatível já estiver instalado, passe à programação. Para atualizar, execute novamente `bash instalar.sh --com-firmware` na pasta extraída, após o cadastro. Também pode usar `stellar-monitor-studio --atualizar-firmware` no CachyOS. No Bazzite, o instalador imprime o caminho completo do comando avulso.
+O firmware incluído na release habilita o transporte compacto. Com firmware V0.7.8, o aplicativo usa o transporte compatível. Para atualizar, execute novamente `bash instalar.sh --com-firmware` na pasta extraída, após o cadastro. Também pode usar `stellar-monitor-studio --atualizar-firmware` no CachyOS. No Bazzite, o instalador imprime o caminho completo do comando avulso.
 
 A atualização lê e verifica **4 MiB** antes de gravar. Apenas `app0` recebe a imagem, preservando os dados da animação. Se a gravação falhar, o script tenta restaurar `app0`. O backup integral e os registros ficam em:
 
@@ -38,6 +38,6 @@ Use `bash instalar.sh --sem-firmware` para instalar o aplicativo sem a etapa do 
 
 ## 4. Aplique a programação
 
-Em **Visor → Programação**, escolha um tema, uma animação e os tempos das duas fases. Clique em **Enviar ao Visor**. Depois da confirmação, o Studio pode ser fechado. O serviço de usuário continua ligado enquanto a sessão e o computador estiverem em execução.
+Em **Visor → Programação**, escolha um tema, uma animação e os tempos das duas fases. Clique em **Enviar informações e animação**. Depois da confirmação, o Studio pode ser fechado. O serviço de usuário continua ligado enquanto a sessão e o computador estiverem em execução.
 
 Se estiver migrando de uma instalação antiga, você pode passar `--migrar-de "/caminho/da/pasta-antiga"`. Preserve a pasta anterior até o primeiro envio pela versão nova. Para liberar a porta para diagnóstico manual, use **Desativar segundo plano**.

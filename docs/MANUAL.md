@@ -1,6 +1,6 @@
 # Manual do Stellar Monitor Studio
 
-**V1.0.0 · CachyOS, Bazzite e AMD BC250 · Visor circular de 240 × 240**
+**V1.0.1 · CachyOS, Bazzite e AMD BC250 · Visor circular de 240 × 240**
 
 O Studio edita temas, mostra leituras do computador e configura a alternância entre informações e uma animação gravada no ESP32. A edição e as prévias funcionam sem o visor conectado.
 
@@ -14,13 +14,13 @@ O Studio edita temas, mostra leituras do computador e configura a alternância e
 
 ## 1. Primeiro uso
 
-Abra **Stellar Monitor Studio** pelo menu de aplicativos do CachyOS ou do modo Desktop do Bazzite. O instalador já configura as dependências. Para enviar ao visor, conecte o ESP32-C3, cadastre-o em **Dispositivo → Conexão → Cadastrar ESP32** e use o firmware StellarReceiver V0.7.8 compatível.
+Abra **Stellar Monitor Studio** pelo menu de aplicativos do CachyOS ou do modo Desktop do Bazzite. O instalador já configura as dependências. Para enviar ao visor, conecte o ESP32-C3, cadastre-o em **Dispositivo → Conexão → Cadastrar ESP32** e use o firmware que acompanha a versão 1.0.1 para habilitar o transporte compacto.
 
 1. Em **Biblioteca → Temas**, escolha um tema. Por exemplo, selecione **System Overview** e veja a prévia.
 2. Clique em **Usar no visor** para levar a seleção para **Visor → Programação**.
 3. Escolha uma animação no painel **Animação local no ESP32**. Comece com **03-stellar-bc250.gif**, resolução **120 × 120** e **8 FPS**.
 4. Configure as durações. Uma programação inicial de **15 s de informações** e **8 s de animação** facilita conferir o ciclo.
-5. Conecte o ESP32, encerre qualquer envio manual em **Prévia e teste** e clique em **Enviar ao Visor**. Aguarde a confirmação na tela. O visor continua recebendo dados depois que você fecha o Studio, enquanto o computador e o serviço estiverem em execução.
+5. Conecte o ESP32, encerre qualquer envio manual em **Prévia e teste** e clique em **Enviar informações e animação**. Aguarde a confirmação na tela. O visor continua recebendo dados depois que você fecha o Studio, enquanto o computador e o serviço estiverem em execução.
 
 O seletor **Aparência**, no canto inferior esquerdo, alterna a interface entre **Claro** e **Escuro**. Para mudar a cor exibida no visor físico, use **Cor de fundo do visor** no Editor.
 
@@ -37,7 +37,7 @@ Na seção **Temas**, **Original** mostra a prévia com as cores do tema. **RGB5
 - **Abrir no editor** abre o tema para edição. Um tema de fábrica é aberto como documento novo, pronto para **Salvar tema** ou **Salvar como…**.
 - **Duplicar** cria um tema em **Meus temas**, inclusive quando a origem é um tema de fábrica.
 - **Importar…** aceita temas Stellar em JSON e os coloca em **Importados**.
-- **Usar no visor** seleciona o tema na Programação. **Enviar ao Visor** aplica o ciclo.
+- **Usar no visor** seleciona o tema na Programação. **Enviar informações e animação** aplica o ciclo.
 - **Exportar** grava uma cópia JSON no local selecionado. **Renomear** altera o nome no catálogo e mantém a referência do tema. **Excluir** retira um tema pessoal ou importado do catálogo e guarda uma cópia na pasta de exclusões. Se o tema estiver programado no visor, selecione outro antes de excluir.
 
 ## 3. Editor
@@ -78,9 +78,8 @@ Em **Visor → Programação**, o painel **Ciclo do visor** define tema e duraç
 
 | Controle | O que faz |
 | --- | --- |
-| **Enviar ao Visor** | Valida tema e animação. Grava a animação se o conteúdo for diferente, aplica os tempos e o tema e inicia o serviço. A confirmação das informações aguarda o primeiro quadro aceito pelo ESP32. |
+| **Enviar informações e animação** | Valida tema e animação. Grava a animação se o conteúdo for diferente, aplica os tempos e o tema e inicia o serviço. A confirmação das informações aguarda o primeiro quadro aceito pelo ESP32. |
 | **Calcular tamanho** | Converte os quadros no computador e mostra duração, quantidade de quadros e espaço ocupado. Pode ser usado com o visor desconectado. |
-| **Gravar animação no ESP32** | Troca apenas a animação local. Útil quando você quer manter o tema e os tempos já aplicados. |
 | **Consultar serviço** | Mostra se a atualização em segundo plano está ativa. |
 | **Desativar segundo plano** | Para a atualização automática e libera a porta para testes manuais. |
 
@@ -96,7 +95,7 @@ Se a gravação da animação for confirmada e a aplicação da programação fa
 
 ## 5. Prévia e teste
 
-Esta área é para conferir no computador ou no visor físico o tema que está aberto no **Editor**. Para testes USB, use **Desativar segundo plano** na Programação para liberar a porta. Depois do teste, volte a **Enviar ao Visor** para restabelecer o ciclo.
+Esta área é para conferir no computador ou no visor físico o tema que está aberto no **Editor**. Para testes USB, use **Desativar segundo plano** na Programação para liberar a porta. Depois do teste, volte a **Enviar informações e animação** para restabelecer o ciclo.
 
 | Controle | O que faz |
 | --- | --- |

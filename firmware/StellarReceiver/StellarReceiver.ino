@@ -164,6 +164,13 @@ static bool command(uint8_t value) {
             usbBlock = MANAGED_USB_BLOCK;
             Serial.printf("ANIM MANAGED %lu\n", (unsigned long)usbBlock);
             return true;
+        case '=':
+            managed = true;
+            lastFrame = millis();
+            savePending = false;
+            usbBlock = LEGACY_USB_BLOCK;
+            Serial.println("STF1 COMPACT 1024");
+            return true;
         case '~':
             savePending = false;
             usbBlock = fastUsbReady ? FAST_USB_BLOCK : LEGACY_USB_BLOCK;

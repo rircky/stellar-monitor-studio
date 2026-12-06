@@ -1,4 +1,4 @@
-STELLAR MONITOR STUDIO 1.0.0 PARA CACHYOS
+STELLAR MONITOR STUDIO 1.0.1 PARA CACHYOS
 
 1. Extraia o arquivo do instalador.
 2. Feche as janelas antigas do Studio. Para atualizar o visor agora,
@@ -18,7 +18,7 @@ instalação anterior, use um caminho completo:
 
     bash instalar.sh --migrar-de "/caminho/da/versao/anterior"
 
-Mantenha a versão anterior até clicar em Enviar ao Visor na nova versão.
+Mantenha a versão anterior até clicar em Enviar informações e animação na nova versão.
 Esse primeiro envio associa o serviço em segundo plano ao novo caminho.
 Os dados pessoais ficam no diretório de dados XDG do usuário.
 
@@ -45,5 +45,5 @@ Para atualizar o firmware depois, com o visor conectado:
 Para abrir o PDF manualmente:
     stellar-monitor-studio --manual
 
-O pacote do aplicativo usa o firmware StellarReceiver V0.7.8.
+O firmware incluído habilita o envio compacto de informações.
 Na primeira instalação, cadastre o visor em Dispositivo → Conexão → Cadastrar ESP32.

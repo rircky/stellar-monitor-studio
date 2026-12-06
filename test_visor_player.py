@@ -51,6 +51,19 @@ class PlaybackTest(unittest.TestCase):
         self.assertIsInstance(playback.next_frame(), Image.Image)
         self.assertEqual(playback.phase, 2)
 
+    def test_reserves_measured_frame_latency_before_animation(self):
+        playback = Playback(self.root, self.profile, clock=lambda: self.now)
+        playback.next_frame()
+        self.now = 1
+        playback.acknowledge_display()
+        self.now = 12.5
+        playback.next_frame()
+        self.now = 14.25
+        playback.acknowledge_display()
+        self.assertEqual(playback.wait_budget(1), 1.75)
+        self.now = 16
+        self.assertEqual(playback.next_frame(), LocalScene(1))
+
     def test_profile_rejects_files_outside_library(self):
         with self.assertRaisesRegex(ValueError, 'inválido'):
             Profile('../monitor.json').validate(self.root)

@@ -10,13 +10,14 @@ from time import monotonic, sleep
 from backups import service_state
 from hardware_config import registered_alias
 from frame_protocol import decode
-from frame_sender import FrameSender, ReceiverIdleTimeout
+from frame_sender import FrameSender, ReceiverFrameRejected, ReceiverIdleTimeout
 from devices import check_port, expected_device
 
 
 BLOCK_SIZE = 1024
 FAST_BLOCK = 8192
 MANAGED_BLOCK = 256
+COMPACT_BLOCK = 1024
 PROBE_REPLY = b'STF1 OK 240 240 RGB565LE 1024'
 
 
@@ -32,7 +33,7 @@ def configure_managed(port):
     return exchange(port, b'%', timeout=1)
 
 
-def connect_sender(port, *, timeout, initial_sequence=1, save=False, prefer_fast=False, paced=False, managed=False):
+def connect_sender(port, *, timeout, initial_sequence=1, save=False, prefer_fast=False, paced=False, managed=False, compact=False):
 
     def write(data, deadline):
         port.write_timeout = max(0, deadline - monotonic())
@@ -57,10 +58,23 @@ def connect_sender(port, *, timeout, initial_sequence=1, save=False, prefer_fast
         raise TimeoutError('O receptor não confirmou o protocolo STF1')
 
     block_size = BLOCK_SIZE
+    use_compact = False
     if managed:
         if not configure_managed(port).startswith(b'ANIM STATUS '):
             raise RuntimeError('Grave uma animação local no ESP32 pela aba Visor.')
         block_size = MANAGED_BLOCK
+        if compact:
+            deadline = monotonic() + min(0.35, timeout)
+            if write(b'=', deadline) != 1:
+                raise OSError('Consulta de compressão USB incompleta')
+            reply = read(deadline).rstrip(b'\r\n')
+            if reply == b'STF1 COMPACT 1024':
+                block_size = COMPACT_BLOCK
+                use_compact = True
+            else:
+                # Reassert the legacy block size even after a late reply.
+                return connect_sender(port, timeout=timeout, initial_sequence=initial_sequence,
+                                      managed=True, paced=True)
     elif prefer_fast:
         deadline = monotonic() + min(0.35, timeout)
         if write(b'~', deadline) != 1:
@@ -86,7 +100,7 @@ def connect_sender(port, *, timeout, initial_sequence=1, save=False, prefer_fast
             if monotonic() >= deadline:
                 raise TimeoutError('Prazo de envio STF1 esgotado')
             stop = min(start + block_size, len(data))
-            chunk_size = 256 if paced else block_size
+            chunk_size = (128 if managed else 256) if paced else block_size
             for offset in range(start, stop, chunk_size):
                 end = min(offset + chunk_size, stop)
                 if monotonic() >= deadline:
@@ -105,9 +119,9 @@ def connect_sender(port, *, timeout, initial_sequence=1, save=False, prefer_fast
             if reply.startswith(b'ERR TIMEOUT'):
                 raise ReceiverIdleTimeout(f'Receptor perdeu os dados do quadro no bloco {stop}')
             if reply != expected:
-                raise RuntimeError(f'Resposta inesperada do receptor no bloco {stop}: {reply!r}')
+                raise ReceiverFrameRejected(f'Resposta inesperada do receptor no bloco {stop}: {reply!r}')
 
-    return FrameSender(write_blocks, read, initial_sequence=initial_sequence)
+    return FrameSender(write_blocks, read, initial_sequence=initial_sequence, compact=use_compact)
 
 
 def send_packet(port, packet, timeout=15.0, *, save=False):
@@ -168,7 +182,7 @@ def request_local_scene(port):
 
 
 def reconnecting_stream(next_image, on_ack, on_wait, stop, *, frame_interval=1.0, on_local=None, prefer_fast=True, on_retry=None,
-                        managed=False, wait_budget=None):
+                        managed=False, wait_budget=None, on_connect=None):
     """Retoma apenas o receptor aprovado e solicita uma captura nova a cada envio."""
     from serial import SerialException, SerialTimeoutException
 
@@ -188,12 +202,14 @@ def reconnecting_stream(next_image, on_ack, on_wait, stop, *, frame_interval=1.0
                 opened = True
                 sender = connect_sender(
                     port, timeout=2 if managed else timeout, prefer_fast=not slow_link,
-                    paced=slow_link and not managed, managed=managed,
+                    paced=slow_link, managed=managed, compact=managed,
                 )
                 connecting = False
                 connection_retries = 0
                 waiting = False
                 checked_local = None
+                if on_connect is not None:
+                    on_connect(sender.compact)
                 while not stop.is_set():
                     image = next_image()
                     if image is None or stop.is_set():
@@ -223,21 +239,24 @@ def reconnecting_stream(next_image, on_ack, on_wait, stop, *, frame_interval=1.0
                 opened and isinstance(error, SerialException)
                 and not isinstance(error, SerialTimeoutException)
             )
-            timed_out = sending and isinstance(error, (TimeoutError, SerialTimeoutException))
-            if timed_out:
+            frame_failed = sending and (
+                isinstance(error, (TimeoutError, SerialTimeoutException))
+                or (managed and isinstance(error, ReceiverFrameRejected))
+            )
+            if frame_failed:
                 frame_retries += 1
                 slow_link = True
             if managed and opened and connecting and isinstance(error, TimeoutError):
                 connection_retries += 1
             retry_probe = 0 < connection_retries <= 2 and connecting and isinstance(error, TimeoutError)
-            if not disconnected and not retry_probe and (not timed_out or frame_retries > 3):
+            if not disconnected and not retry_probe and (not frame_failed or frame_retries > 3):
                 raise
             if not waiting:
                 if on_retry is not None:
                     on_retry(error)
                 on_wait()
                 waiting = True
-            if retry_probe or isinstance(error, ReceiverIdleTimeout):
+            if retry_probe or (managed and frame_failed) or isinstance(error, ReceiverIdleTimeout):
                 stop.wait(0.25)
             else:
                 stop.wait(retry_interval)

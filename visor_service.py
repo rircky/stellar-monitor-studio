@@ -1,4 +1,6 @@
 """Controle do serviço de usuário que atualiza o visor fora do editor."""
+from contextlib import contextmanager
+import fcntl
 import os
 import subprocess
 import sys
@@ -89,44 +91,58 @@ def activate(root):
         raise
 
 
+@contextmanager
+def programming_lock():
+    directory = Path(os.environ.get('XDG_RUNTIME_DIR') or Path.home())
+    with (directory / 'stellar-firmware-install.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise RuntimeError('Já existe uma atualização do visor em andamento.') from error
+        yield
+
+
 def send_programming(root, profile, animation, *, size, fps):
     """Aplica a programação após confirmação da animação local."""
     from animation_pack import pack
     from animation_upload import install_for_programming, record_source
+    from devices import expected_device
     from visor_player import PROFILE, validate_programming
 
     validate_programming(root, profile)
+    expected_device()
     package, _ = pack(animation, size=size, fps=fps)
-    target = root / PROFILE
-    previous = target.read_bytes() if target.exists() else None
-    running = status() == 'active'
-    if running:
-        _systemctl('stop', UNIT)
+    with programming_lock():
+        target = root / PROFILE
+        previous = target.read_bytes() if target.exists() else None
+        running = status() == 'active'
+        if running:
+            _systemctl('stop', UNIT)
 
-    saved = False
-    written = False
-    try:
-        crc, written = install_for_programming(package)
-        record_source(root, animation, crc, size=size, fps=fps)
-        profile.save(root)
-        saved = True
-        activate(root)
-    except (ImportError, OSError, RuntimeError, ValueError) as error:
-        message = str(error)
-        if written:
-            message = f'A animação está no ESP32, mas a programação não foi aplicada. {message}'
+        saved = False
+        written = False
         try:
-            if saved:
-                if previous is None:
-                    target.unlink(missing_ok=True)
-                else:
-                    atomic_save(target, previous)
-            if running:
-                _systemctl('start', UNIT, timeout=30)
-        except (OSError, RuntimeError) as recovery_error:
-            raise RuntimeError(f'{message} Falha ao restaurar o serviço anterior: {recovery_error}') from error
-        raise RuntimeError(message) from error
-    return written
+            crc, written = install_for_programming(package)
+            record_source(root, animation, crc, size=size, fps=fps)
+            profile.save(root)
+            saved = True
+            activate(root)
+        except (ImportError, OSError, RuntimeError, ValueError) as error:
+            message = str(error)
+            if written:
+                message = f'A animação está no ESP32, mas a programação não foi aplicada. {message}'
+            try:
+                if saved:
+                    if previous is None:
+                        target.unlink(missing_ok=True)
+                    else:
+                        atomic_save(target, previous)
+                if running:
+                    _systemctl('start', UNIT, timeout=30)
+            except (OSError, RuntimeError) as recovery_error:
+                raise RuntimeError(f'{message} Falha ao restaurar o serviço anterior: {recovery_error}') from error
+            raise RuntimeError(message) from error
+        return written
 
 
 def temporarily_pause(action):

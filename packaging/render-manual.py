@@ -104,7 +104,7 @@ class Manual(SimpleDocTemplate):
             self.canv.addOutlineEntry(section, anchor(section), level=0)
 
 doc = Manual(str(destination), pagesize=A4, topMargin=56, bottomMargin=50, leftMargin=43, rightMargin=43,
-             title='Manual do Stellar Monitor Studio V1.0.0', subject='Guia do usuário para AMD BC250 e ESP32-C3')
+             title='Manual do Stellar Monitor Studio V1.0.1', subject='Guia do usuário para AMD BC250 e ESP32-C3')
 elements = []
 lines = source.splitlines()
 index = 0
@@ -122,7 +122,7 @@ while index < len(lines):
         flush()
     elif line.startswith('# '):
         elements.append(paragraph(line[2:], title))
-    elif line.startswith('**V1.0.0'):
+    elif line.startswith('**V1.0.1'):
         elements.append(paragraph(line, meta))
     elif line.startswith('## '):
         flush()
@@ -182,7 +182,7 @@ def page(canvas, doc):
     canvas.drawString(69, height - 33, 'STELLAR MONITOR STUDIO')
     canvas.setFont('Fira', 9.3)
     canvas.setFillColor(muted)
-    canvas.drawRightString(width - 43, height - 33, 'V1.0.0')
+    canvas.drawRightString(width - 43, height - 33, 'V1.0.1')
     canvas.setStrokeColor(edge)
     canvas.line(43, height - 47, width - 43, height - 47)
     canvas.line(43, 42, width - 43, 42)

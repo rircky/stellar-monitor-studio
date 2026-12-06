@@ -20,7 +20,8 @@ tar --exclude=.git --exclude=./dist --exclude=./build --exclude=./pkg --exclude=
     cd "$stage/source"
     PACKAGER="Rircky <rircky@users.noreply.github.com>" BUILDDIR="$stage/build" PKGDEST="$stage" makepkg --nodeps --cleanbuild --noconfirm
 )
-version=1.0.0
+version=$(sed -n 's/^pkgver=//p' "$root/PKGBUILD")
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
 package="$stage/stellar-monitor-studio-$version-1-any.pkg.tar.zst"
 cachyos="stellar-monitor-studio-$version-cachyos"
 mkdir "$stage/$cachyos"

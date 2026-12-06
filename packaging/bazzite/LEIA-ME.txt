@@ -1,4 +1,4 @@
-STELLAR MONITOR STUDIO 1.0.0 PARA BAZZITE x86_64
+STELLAR MONITOR STUDIO 1.0.1 PARA BAZZITE x86_64
 
 Entre no modo Desktop do Bazzite e extraia o arquivo. Na pasta extraída:
 
@@ -9,7 +9,7 @@ Tkinter, Pillow, PySerial, esptool, o manual e a biblioteca do Studio.
 Abra Stellar Monitor Studio pelo menu de aplicativos após a instalação.
 O ícone tem uma ação Manual do usuário. Os menus podem demorar alguns
 segundos para atualizar. Se estiver atualizando outra instalação,
-mantenha-a até clicar em Enviar ao Visor na versão instalada.
+mantenha-a até clicar em Enviar informações e animação na versão instalada.
 
 OPÇÕES
 
@@ -29,11 +29,11 @@ pode ser instalado. Consulte Dispositivo → Conexão para conferir o USB.
 A instalação mantém as permissões USB e o serviço original do sistema.
 
 Atualização avulsa:
-    "${XDG_DATA_HOME:-$HOME/.local/share}/stellar-monitor-studio/bazzite/1.0.0/stellar-monitor-studio" --atualizar-firmware
+    "${XDG_DATA_HOME:-$HOME/.local/share}/stellar-monitor-studio/bazzite/1.0.1/stellar-monitor-studio" --atualizar-firmware
 
 Backup:
     ${XDG_STATE_HOME:-$HOME/.local/state}/stellar-monitor-studio/firmware-backups/
 
-O executável, o runtime e os recursos ficam na subpasta bazzite/1.0.0
+O executável, o runtime e os recursos ficam na subpasta bazzite/1.0.1
 do diretório de dados do Studio. Seus temas, animações importadas e
 programação ficam em pastas de dados separadas.

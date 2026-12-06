@@ -8,22 +8,23 @@ from tkinter import messagebox, ttk
 from PIL import Image, ImageDraw, ImageTk
 
 from animation_pack import CAPACITY, HEADER, SIZES, pack
-from animation_upload import upload_source
+from hardware_config import registered_alias
 from theme import render
 from theme_library import ThemeLibrary
 from visor_player import (
     ANIMATION_SUFFIXES, Animation, Profile, ROOT, asset, identify_local_animation, library, local_animation_settings,
 )
 from visor_migration import load_programming
-from visor_service import deactivate, send_programming, status, temporarily_pause
+from visor_service import deactivate, send_programming, status
 
 
 class VisorDialog:
     PREVIEW_SIZE = 160
 
-    def __init__(self, host, usb_busy):
+    def __init__(self, host, usb_busy, show_devices):
         self.window = host
         self.usb_busy = usb_busy
+        self.show_devices = show_devices
         self.sending = False
         self.programming_load_failed = False
         try:
@@ -84,9 +85,6 @@ class VisorDialog:
         local_actions.grid(row=4, column=0, sticky='w')
         self.measure_button = ttk.Button(local_actions, text='Calcular tamanho', command=self.measure)
         self.measure_button.pack(side='left', padx=(0, 6))
-        self.install_button = ttk.Button(local_actions, text='Gravar animação no ESP32',
-                                         command=lambda: self.measure(install=True))
-        self.install_button.pack(side='left')
         self.animation_feedback = ttk.Label(local_panel, wraplength=360)
         self.animation_feedback.grid(row=5, column=0, sticky='w', pady=(6, 0))
         self.animation_preview = self.preview_area(local_panel, 7, 'Prévia da animação')
@@ -99,14 +97,14 @@ class VisorDialog:
         actions.grid(row=2, column=0, columnspan=2, pady=(10, 0), sticky='ew')
         self.buttons = []
         for label, action in (
-            ('Enviar ao Visor', self.start),
+            ('Enviar informações e animação', self.start),
             ('Desativar segundo plano', self.stop), ('Consultar serviço', self.inspect_status),
         ):
             button = ttk.Button(actions, text=label, command=action,
                                 style='Accent.TButton' if action == self.start else 'TButton')
             button.pack(side='left', padx=3)
             self.buttons.append(button)
-        self.buttons.extend((self.measure_button, self.install_button))
+        self.buttons.append(self.measure_button)
         self.feedback = ttk.Label(panel, wraplength=540)
         self.feedback.grid(row=3, column=0, columnspan=2, sticky='w', pady=(8, 0))
         self.reload()
@@ -241,7 +239,7 @@ class VisorDialog:
             raise ValueError('Escolha a resolução e uma taxa inteira de 1 a 30 FPS.') from None
         return asset(ROOT, 'animes', selected, ANIMATION_SUFFIXES), resolution, rate
 
-    def measure(self, install=False):
+    def measure(self):
         output = self.animation_feedback
         try:
             path, resolution, rate = self.animation_options()
@@ -250,18 +248,26 @@ class VisorDialog:
             return
 
         def work():
-            if install:
-                crc = temporarily_pause(lambda: upload_source(ROOT, path, size=resolution, fps=rate))
-                return f'Animação local gravada no ESP32 · {crc}'
             data, duration = pack(path, size=resolution, fps=rate)
             count = HEADER.unpack_from(data)[3]
             return (f'{duration / 1000:.2f} s · {count} quadros · '
                     f'{len(data)} de {CAPACITY} bytes ({len(data) / CAPACITY:.1%})')
 
-        self.run_task(work, None, feedback=output, pending='Gravando animação…' if install else 'Medindo…',
-                         controls=self.animation_inputs, on_success=self.reload if install else None, uses_usb=install)
+        self.run_task(work, None, feedback=output, pending='Medindo…', controls=self.animation_inputs)
 
     def start(self):
+        try:
+            alias = registered_alias()
+        except (OSError, ValueError) as error:
+            self.feedback.configure(text=str(error))
+            return
+        if alias is None:
+            messagebox.showinfo('Cadastrar ESP32',
+                                'Selecione o visor em Dispositivo → Conexão e clique em Cadastrar ESP32. '
+                                'Depois volte a Visor para enviar as informações e a animação.',
+                                parent=self.window)
+            self.show_devices()
+            return
         if self.programming_load_failed:
             if not messagebox.askyesno(
                 'Programação do visor',

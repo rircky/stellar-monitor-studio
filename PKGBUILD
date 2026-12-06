@@ -1,5 +1,5 @@
 pkgname=stellar-monitor-studio
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='Editor de temas e programação do visor circular do Stellar Monitor Studio'
 arch=('any')
@@ -52,5 +52,5 @@ package() {
         install -Dm644 "$project/firmware-bin/$file" "$app/firmware-bin/$file"
     done
     install -Dm644 "$project/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-    install -Dm644 "$project/docs/Manual-Stellar-Monitor-Studio-v1.0.0.pdf" "$pkgdir/usr/share/doc/$pkgname/manual.pdf"
+    install -Dm644 "$project/docs/Manual-Stellar-Monitor-Studio-v1.0.1.pdf" "$pkgdir/usr/share/doc/$pkgname/manual.pdf"
 }

@@ -57,7 +57,7 @@ class Studio:
         self.sim_overrides={}
         self.anim_start=time.monotonic()
         self.last_phases=()
-        root.title('Stellar Monitor Studio — V1.0.0')
+        root.title('Stellar Monitor Studio — V1.0.1')
         root.geometry('1260x810')
         root.minsize(1080,680)
         self.theme=default()
@@ -381,7 +381,8 @@ class Studio:
         self.visor_tabs.add(settings, text='Programação')
         self.visor_tabs.add(manual, text='Prévia e teste')
         self.visor_program = VisorDialog(
-            settings, lambda: self.frame_stream_stop is not None or self.frame_usb_results is not None
+            settings, lambda: self.frame_stream_stop is not None or self.frame_usb_results is not None,
+            lambda: self.show_page('Dispositivo'),
         )
         self.build_frame_preview(manual)
         self.visor_tabs.bind('<<NotebookTabChanged>>', self.visor_tab_changed)

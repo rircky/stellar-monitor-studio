@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 bundle=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-package=stellar-monitor-studio-1.0.0-1-any.pkg.tar.zst
+package=stellar-monitor-studio-1.0.1-1-any.pkg.tar.zst
 firmware=ask
 migration=()
 while (( $# )); do

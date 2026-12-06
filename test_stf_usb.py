@@ -1,10 +1,11 @@
 import unittest
 from collections import deque
+from unittest.mock import patch
 
 from PIL import Image
 
 from frame_protocol import encode
-from stf_usb import BLOCK_SIZE, FAST_BLOCK, MANAGED_BLOCK, PROBE_REPLY, connect_sender, send_packet
+from stf_usb import BLOCK_SIZE, COMPACT_BLOCK, FAST_BLOCK, MANAGED_BLOCK, PROBE_REPLY, connect_sender, send_packet
 
 
 class FakePort:
@@ -88,6 +89,30 @@ class UsbTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'firmware V0.7.8'):
             connect_sender(old, timeout=1, managed=True)
         self.assertEqual(old.writes, [b'?', b'&'])
+
+    def test_compact_negotiation_transfers_only_the_lossless_packet(self):
+        image = Image.new('RGB', (240, 240))
+        packet = encode(image, compact=True)
+        self.assertEqual(packet[:4], b'STZ1')
+        self.assertLess(len(packet), COMPACT_BLOCK)
+        port = FakePort((PROBE_REPLY + b'\n', b'ANIM MANAGED 256\n',
+                         b'ANIM STATUS cafedade 0 0\n', b'STF1 COMPACT 1024\n', b'ACK 1\n'))
+        sender = connect_sender(port, timeout=1, managed=True, compact=True)
+        self.assertEqual(sender.send(image, timeout=1), 1)
+        self.assertEqual(port.writes, [b'?', b'&', b'%', b'=', packet])
+
+    def test_compact_fallback_reasserts_old_flow_control_before_sending(self):
+        image = Image.new('RGB', (240, 240))
+        control = (PROBE_REPLY + b'\n', b'ANIM MANAGED 256\n', b'ANIM STATUS cafedade 0 0\n')
+        credits = [f'MORE {offset}\n'.encode()
+                   for offset in range(MANAGED_BLOCK, len(encode(image)), MANAGED_BLOCK)]
+        port = FakePort((*control, b'', *control, *credits, b'ACK 1\n'))
+        with patch('stf_usb.sleep'):
+            sender = connect_sender(port, timeout=1, managed=True, compact=True)
+            self.assertEqual(sender.send(image, timeout=1), 1)
+        self.assertEqual(port.writes[:7], [b'?', b'&', b'%', b'=', b'?', b'&', b'%'])
+        self.assertEqual(b''.join(port.writes[7:]), encode(image))
+        self.assertTrue(all(len(block) <= 128 for block in port.writes[7:]))
 
     def test_fast_mode_falls_back_to_a_fresh_legacy_probe(self):
         port = FakePort((PROBE_REPLY + b'\n', b'', PROBE_REPLY + b'\n'))

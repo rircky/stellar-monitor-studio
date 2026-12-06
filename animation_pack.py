@@ -1,13 +1,12 @@
 """Empacota uma animação de espera para a flash do visor, sem usar USB."""
 import argparse
-import itertools
 import struct
 import zlib
 from pathlib import Path
 
 from PIL import Image
 
-from frame_protocol import SIZE, pixels_rgb565
+from frame_protocol import RUN, SIZE, compact_pixels, pixels_rgb565
 from theme import atomic_save
 from visor_player import ANIMATION_SUFFIXES, Animation
 
@@ -19,18 +18,7 @@ CAPACITY = SLOT - 16
 SIZES = (60, 80, 120, 240)
 HEADER = struct.Struct('<4sHHIII')  # magic, width, height, frames, bytes, CRC
 FRAME = struct.Struct('<IB3xI')    # milliseconds, encoding, bytes
-RUN = struct.Struct('<HH')        # repetitions, pixel
 MAGIC = b'SAN1'
-
-
-def compressed_frame(data):
-    runs = bytearray()
-    for (pixel,), group in itertools.groupby(struct.iter_unpack('<H', data)):
-        repetitions = sum(1 for _ in group)
-        runs.extend(RUN.pack(repetitions, pixel))
-        if len(runs) >= len(data):
-            return 0, data
-    return 1, runs
 
 
 def pack(path, *, size, fps):
@@ -49,7 +37,7 @@ def pack(path, *, size, fps):
         nonlocal frames
         if last_pixels is None:
             return
-        encoding, data = compressed_frame(last_pixels)
+        encoding, data = compact_pixels(last_pixels)
         if len(payload) + FRAME.size + len(data) + HEADER.size > CAPACITY:
             raise ValueError(f'Animação excede {CAPACITY} bytes. Reduza a duração, resolução ou FPS.')
         payload.extend(FRAME.pack(remaining, encoding, len(data)))

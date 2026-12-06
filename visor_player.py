@@ -117,6 +117,8 @@ class Playback:
         self.started = clock()
         self.since = None
         self.phase = 0
+        self.frame_started = None
+        self.frame_latency = 0.5
 
     @property
     def showing_info(self):
@@ -127,9 +129,13 @@ class Playback:
         return self.profile.info_seconds if self.showing_info else self.profile.animation_seconds
 
     def acknowledge_display(self):
+        now = self.clock()
+        if self.showing_info and self.frame_started is not None:
+            self.frame_latency = max(0.1, now - self.frame_started)
+            self.frame_started = None
         if self.since is not None:
             return False
-        self.since = self.clock()
+        self.since = now
         return True
 
     def wait_budget(self, maximum):
@@ -137,7 +143,7 @@ class Playback:
             return 0
         remaining = max(0, self.since + self.duration - self.clock())
         # Reserve time for the last information frame to reach the display.
-        if self.showing_info and remaining > maximum + 0.5:
+        if self.showing_info and remaining > maximum + self.frame_latency + 0.1:
             return maximum
         return remaining
 
@@ -148,6 +154,7 @@ class Playback:
             self.since = None
         if not self.showing_info:
             return LocalScene(self.phase)
+        self.frame_started = now
         if self.readings is None or now - self.sampled_at >= 1.0:
             self.readings = self.collector.sample()
             self.sampled_at = now
@@ -229,6 +236,9 @@ def main():
             on_local=on_local,
             managed=True,
             wait_budget=playback.wait_budget,
+            on_connect=lambda compact: print(
+                'Transporte USB: STZ1 compacto' if compact else 'Transporte USB: STF1 compatível', flush=True
+            ),
             on_retry=lambda error: print(f'Reconectando o ESP32: {error}', flush=True),
         )
     except (OSError, RuntimeError, ValueError, TypeError, KeyError) as error:

@@ -1,4 +1,5 @@
 """Protocolo experimental de quadros v1. Somente memória/arquivos; sem USB."""
+import itertools
 import struct
 import zlib
 from PIL import Image
@@ -6,6 +7,8 @@ from PIL import Image
 WIDTH = HEIGHT = 240
 SIZE = WIDTH * HEIGHT * 2
 MAGIC = b'STF1'
+COMPACT_MAGIC = b'STZ1'
+RUN = struct.Struct('<HH')
 HEADER = struct.Struct('<4sIHHII')  # magic, sequence, width, height, bytes, CRC32
 
 
@@ -26,11 +29,24 @@ def pixels_rgb565(image):
     return bytes(out)
 
 
-def encode(image, sequence=1):
+def compact_pixels(data):
+    """Run-length encode RGB565, keeping the original when compression costs more."""
+    runs = bytearray()
+    for (pixel,), group in itertools.groupby(struct.iter_unpack('<H', data)):
+        repetitions = sum(1 for _ in group)
+        runs.extend(RUN.pack(repetitions, pixel))
+        if len(runs) >= len(data):
+            return 0, data
+    return 1, runs
+
+
+def encode(image, sequence=1, *, compact=False):
     if not isinstance(sequence, int) or not 0 <= sequence <= 0xffffffff:
         raise ValueError('Sequência inválida')
     data = rgb565(image)
-    return HEADER.pack(MAGIC, sequence, WIDTH, HEIGHT, SIZE, zlib.crc32(data)) + data
+    encoding, payload = compact_pixels(data) if compact else (0, data)
+    magic = COMPACT_MAGIC if encoding else MAGIC
+    return HEADER.pack(magic, sequence, WIDTH, HEIGHT, len(payload), zlib.crc32(payload)) + payload
 
 
 def decode(packet):

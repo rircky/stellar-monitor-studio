@@ -204,7 +204,7 @@ class LibraryPage:
         if entry is not None:
             self.studio.show_visor_programming()
             self.studio.visor_program.theme.set(entry.key)
-            self.studio.visor_program.feedback.configure(text='Tema selecionado. Use Enviar ao Visor para aplicar.')
+            self.studio.visor_program.feedback.configure(text='Tema selecionado. Use Enviar informações e animação para aplicar.')
 
     def copy_theme(self):
         entry = self.selected_theme()
