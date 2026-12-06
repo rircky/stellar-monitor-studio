@@ -102,19 +102,22 @@ def programming_lock():
         yield
 
 
-def send_programming(root, profile, animation, *, size, fps):
-    """Aplica a programação após confirmação da animação local."""
+def send_programming(root, profile=None, animation=None, *, size=None, fps=None):
+    """Aplica as partes solicitadas e retoma o serviço anterior em caso de falha."""
     from animation_pack import pack
     from animation_upload import install_for_programming, record_source
     from devices import expected_device
     from visor_player import PROFILE, validate_programming
 
-    validate_programming(root, profile)
+    if profile is None and animation is None:
+        raise ValueError('Nenhum conteúdo selecionado para enviar.')
+    if profile is not None:
+        validate_programming(root, profile)
     expected_device()
-    package, _ = pack(animation, size=size, fps=fps)
+    package = pack(animation, size=size, fps=fps)[0] if animation is not None else None
     with programming_lock():
         target = root / PROFILE
-        previous = target.read_bytes() if target.exists() else None
+        previous = target.read_bytes() if profile is not None and target.exists() else None
         running = status() == 'active'
         if running:
             _systemctl('stop', UNIT)
@@ -122,15 +125,19 @@ def send_programming(root, profile, animation, *, size, fps):
         saved = False
         written = False
         try:
-            crc, written = install_for_programming(package)
-            record_source(root, animation, crc, size=size, fps=fps)
-            profile.save(root)
-            saved = True
-            activate(root)
+            if package is not None:
+                crc, written = install_for_programming(package)
+                record_source(root, animation, crc, size=size, fps=fps)
+            if profile is not None:
+                profile.save(root)
+                saved = True
+                activate(root)
+            elif running:
+                _systemctl('start', UNIT, timeout=30)
         except (ImportError, OSError, RuntimeError, ValueError) as error:
             message = str(error)
             if written:
-                message = f'A animação está no ESP32, mas a programação não foi aplicada. {message}'
+                message = f'A animação está no ESP32, mas a operação não foi concluída. {message}'
             try:
                 if saved:
                     if previous is None:
@@ -143,17 +150,6 @@ def send_programming(root, profile, animation, *, size, fps):
                 raise RuntimeError(f'{message} Falha ao restaurar o serviço anterior: {recovery_error}') from error
             raise RuntimeError(message) from error
         return written
-
-
-def temporarily_pause(action):
-    running = status() == 'active'
-    if running:
-        _systemctl('stop', UNIT)
-    try:
-        return action()
-    finally:
-        if running:
-            _systemctl('start', UNIT)
 
 
 def deactivate():

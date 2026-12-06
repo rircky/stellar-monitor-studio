@@ -51,6 +51,21 @@ class PlaybackTest(unittest.TestCase):
         self.assertIsInstance(playback.next_frame(), Image.Image)
         self.assertEqual(playback.phase, 2)
 
+    def test_missing_animation_keeps_info_until_a_clip_is_available(self):
+        playback = Playback(self.root, self.profile, clock=lambda: self.now)
+        playback.set_local_animation(False)
+        playback.next_frame()
+        self.assertTrue(playback.acknowledge_display())
+        self.now = 20
+        self.assertIsInstance(playback.next_frame(), Image.Image)
+        self.assertEqual(playback.wait_budget(1), 1)
+
+        playback.set_local_animation(True)
+        playback.next_frame()
+        self.assertTrue(playback.acknowledge_display())
+        self.now = 35
+        self.assertEqual(playback.next_frame(), LocalScene(1))
+
     def test_reserves_measured_frame_latency_before_animation(self):
         playback = Playback(self.root, self.profile, clock=lambda: self.now)
         playback.next_frame()

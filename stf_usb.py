@@ -59,9 +59,12 @@ def connect_sender(port, *, timeout, initial_sequence=1, save=False, prefer_fast
 
     block_size = BLOCK_SIZE
     use_compact = False
+    has_animation = False
     if managed:
-        if not configure_managed(port).startswith(b'ANIM STATUS '):
-            raise RuntimeError('Grave uma animação local no ESP32 pela aba Visor.')
+        animation_status = configure_managed(port)
+        has_animation = animation_status.startswith(b'ANIM STATUS ')
+        if not has_animation and animation_status != b'ANIM NONE':
+            raise RuntimeError('O ESP32 retornou um estado de animação inesperado.')
         block_size = MANAGED_BLOCK
         if compact:
             deadline = monotonic() + min(0.35, timeout)
@@ -121,7 +124,8 @@ def connect_sender(port, *, timeout, initial_sequence=1, save=False, prefer_fast
             if reply != expected:
                 raise ReceiverFrameRejected(f'Resposta inesperada do receptor no bloco {stop}: {reply!r}')
 
-    return FrameSender(write_blocks, read, initial_sequence=initial_sequence, compact=use_compact)
+    return FrameSender(write_blocks, read, initial_sequence=initial_sequence,
+                       compact=use_compact, local_animation=has_animation)
 
 
 def send_packet(port, packet, timeout=15.0, *, save=False):
@@ -209,7 +213,7 @@ def reconnecting_stream(next_image, on_ack, on_wait, stop, *, frame_interval=1.0
                 waiting = False
                 checked_local = None
                 if on_connect is not None:
-                    on_connect(sender.compact)
+                    on_connect(sender.compact, sender.local_animation)
                 while not stop.is_set():
                     image = next_image()
                     if image is None or stop.is_set():

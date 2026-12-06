@@ -70,3 +70,25 @@ class ServiceTest(unittest.TestCase):
             prepare.assert_called_once_with(animation, size=80, fps=8)
             self.assertEqual(trace, [('stop', old), ('activate', new), ('start', old)])
             self.assertEqual(Profile.load(root), old)
+
+
+    def test_animation_only_resumes_active_service_without_saving_programming(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            profile_file = root / 'programacao.json'
+            profile_file.write_bytes(b'current profile')
+            with (patch.dict('os.environ', XDG_RUNTIME_DIR=directory),
+                  patch('devices.expected_device'),
+                  patch('animation_pack.pack', return_value=(b'package', 2000)),
+                  patch('animation_upload.install_for_programming', return_value=('19d50cca', True)),
+                  patch('animation_upload.record_source') as record,
+                  patch('visor_service.status', return_value='active'),
+                  patch('visor_service._systemctl') as systemctl,
+                  patch('visor_service.activate') as activate):
+                animation = root / 'test.gif'
+                self.assertTrue(send_programming(root, animation=animation, size=80, fps=8))
+                self.assertEqual([call.args for call in systemctl.call_args_list],
+                                 [('stop', UNIT), ('start', UNIT)])
+                record.assert_called_once_with(root, animation, '19d50cca', size=80, fps=8)
+                activate.assert_not_called()
+            self.assertEqual(profile_file.read_bytes(), b'current profile')

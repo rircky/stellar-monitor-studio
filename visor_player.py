@@ -119,6 +119,7 @@ class Playback:
         self.phase = 0
         self.frame_started = None
         self.frame_latency = 0.5
+        self.local_animation = True
 
     @property
     def showing_info(self):
@@ -127,6 +128,14 @@ class Playback:
     @property
     def duration(self):
         return self.profile.info_seconds if self.showing_info else self.profile.animation_seconds
+
+    def set_local_animation(self, available):
+        if available == self.local_animation:
+            return
+        self.local_animation = available
+        if not available and not self.showing_info:
+            self.phase += 1
+        self.since = None
 
     def acknowledge_display(self):
         now = self.clock()
@@ -139,6 +148,8 @@ class Playback:
         return True
 
     def wait_budget(self, maximum):
+        if not self.local_animation:
+            return maximum
         if self.since is None:
             return 0
         remaining = max(0, self.since + self.duration - self.clock())
@@ -149,7 +160,7 @@ class Playback:
 
     def next_frame(self):
         now = self.clock()
-        if self.since is not None and now - self.since >= self.duration:
+        if self.local_animation and self.since is not None and now - self.since >= self.duration:
             self.phase += 1
             self.since = None
         if not self.showing_info:
@@ -228,6 +239,12 @@ def main():
             if playback.acknowledge_display():
                 print(f'Animação local no ESP32 · {crc} · {profile.animation_seconds:g} s', flush=True)
 
+        def on_connect(compact, has_animation):
+            playback.set_local_animation(has_animation)
+            print('Transporte USB: STZ1 compacto' if compact else 'Transporte USB: STF1 compatível', flush=True)
+            if not has_animation:
+                print('Sem animação local no ESP32. Exibindo informações continuamente.', flush=True)
+
         reconnecting_stream(
             playback.next_frame,
             on_ack,
@@ -236,9 +253,7 @@ def main():
             on_local=on_local,
             managed=True,
             wait_budget=playback.wait_budget,
-            on_connect=lambda compact: print(
-                'Transporte USB: STZ1 compacto' if compact else 'Transporte USB: STF1 compatível', flush=True
-            ),
+            on_connect=on_connect,
             on_retry=lambda error: print(f'Reconectando o ESP32: {error}', flush=True),
         )
     except (OSError, RuntimeError, ValueError, TypeError, KeyError) as error:

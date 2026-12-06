@@ -22,20 +22,17 @@ class FrameSender:
     linha completa em bytes, ou b'' quando o prazo se esgota.
     """
 
-    def __init__(self, write_packet, read_line, *, initial_sequence=1, compact=False):
+    def __init__(self, write_packet, read_line, *, initial_sequence=1, compact=False, local_animation=False):
         self._write_packet = write_packet
         self._read_line = read_line
         self._next_sequence = initial_sequence
         self._failed = False
-        self._compact = compact
+        self.compact = compact
+        self.local_animation = local_animation
         self._lock = Lock()
 
-    @property
-    def compact(self):
-        return self._compact
-
     def send(self, image, *, timeout):
-        return self._send(lambda sequence: (sequence, encode(image, sequence, compact=self._compact)), timeout)
+        return self._send(lambda sequence: (sequence, encode(image, sequence, compact=self.compact)), timeout)
 
     def send_encoded(self, packet, *, timeout):
         sequence, _ = decode(packet)

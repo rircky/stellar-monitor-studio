@@ -95,18 +95,27 @@ class VisorDialog:
 
         actions = ttk.Frame(panel)
         actions.grid(row=2, column=0, columnspan=2, pady=(10, 0), sticky='ew')
-        self.buttons = []
+        both_button = ttk.Button(actions, text='Enviar informações e animação',
+                                 command=self.start, style='Accent.TButton')
+        self.info_button = ttk.Button(actions, text='Enviar só informações',
+                                      command=lambda: self.start(send_animation=False))
+        self.animation_button = ttk.Button(actions, text='Enviar só animação',
+                                           command=lambda: self.start(send_info=False))
+        self.buttons = [both_button, self.info_button, self.animation_button]
+        for button in self.buttons:
+            button.pack(side='left', padx=(0, 6))
+
+        management = ttk.Frame(panel)
+        management.grid(row=3, column=0, columnspan=2, pady=(6, 0), sticky='ew')
         for label, action in (
-            ('Enviar informações e animação', self.start),
             ('Desativar segundo plano', self.stop), ('Consultar serviço', self.inspect_status),
         ):
-            button = ttk.Button(actions, text=label, command=action,
-                                style='Accent.TButton' if action == self.start else 'TButton')
-            button.pack(side='left', padx=3)
+            button = ttk.Button(management, text=label, command=action)
+            button.pack(side='left', padx=(0, 6))
             self.buttons.append(button)
         self.buttons.append(self.measure_button)
-        self.feedback = ttk.Label(panel, wraplength=540)
-        self.feedback.grid(row=3, column=0, columnspan=2, sticky='w', pady=(8, 0))
+        self.feedback = ttk.Label(panel, wraplength=630)
+        self.feedback.grid(row=4, column=0, columnspan=2, sticky='w', pady=(8, 0))
         self.reload()
         self.theme.trace_add('write', self.refresh_theme_preview)
         self.animation_source.trace_add('write', self.animation_selection_changed)
@@ -255,7 +264,7 @@ class VisorDialog:
 
         self.run_task(work, None, feedback=output, pending='Medindo…', controls=self.animation_inputs)
 
-    def start(self):
+    def start(self, *, send_info=True, send_animation=True):
         try:
             alias = registered_alias()
         except (OSError, ValueError) as error:
@@ -264,11 +273,11 @@ class VisorDialog:
         if alias is None:
             messagebox.showinfo('Cadastrar ESP32',
                                 'Selecione o visor em Dispositivo → Conexão e clique em Cadastrar ESP32. '
-                                'Depois volte a Visor para enviar as informações e a animação.',
+                                'Depois volte a Visor e escolha o que enviar.',
                                 parent=self.window)
             self.show_devices()
             return
-        if self.programming_load_failed:
+        if send_info and self.programming_load_failed:
             if not messagebox.askyesno(
                 'Programação do visor',
                 'Não foi possível recuperar a programação anterior. Salvar esta programação no lugar dela?',
@@ -276,25 +285,36 @@ class VisorDialog:
             ):
                 return
         try:
-            profile = Profile(self.theme.get(), float(self.info_seconds.get()), float(self.animation_seconds.get()))
-            animation, resolution, rate = self.animation_options()
+            profile = None
+            if send_info:
+                profile = Profile(self.theme.get(), float(self.info_seconds.get()), float(self.animation_seconds.get()))
+            animation, resolution, rate = self.animation_options() if send_animation else (None, None, None)
         except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
             self.feedback.configure(text=str(error))
             return
 
         def send():
             changed = send_programming(ROOT, profile, animation, size=resolution, fps=rate)
-            result = 'gravada' if changed else 'já presente'
-            return (f'Visor atualizado · {profile.info_seconds:g} s de informações / '
-                    f'{profile.animation_seconds:g} s de animação local. '
-                    f'{animation.name}: {result} no ESP32.')
+            result = []
+            if profile is not None:
+                result.append('Informações e tempos aplicados.')
+            if animation is not None:
+                outcome = 'gravada' if changed else 'já presente'
+                result.append(f'{animation.name}: animação {outcome} no ESP32.')
+            return ' '.join(result)
 
         def applied():
-            self.programming_load_failed = False
+            if send_info:
+                self.programming_load_failed = False
             self.reload()
 
-        self.run_task(send, None, pending='Preparando e enviando informações e animação…',
-                      controls=(*self.program_controls, *self.animation_inputs), on_success=applied, uses_usb=True)
+        pending = 'Enviando informações e animação…'
+        if not send_animation:
+            pending = 'Enviando informações e tempos…'
+        elif not send_info:
+            pending = 'Enviando animação…'
+        self.run_task(send, None, pending=pending, controls=(*self.program_controls, *self.animation_inputs),
+                      on_success=applied, uses_usb=True)
 
     def stop(self):
         self.run_task(deactivate, 'Atualização em segundo plano desativada.')

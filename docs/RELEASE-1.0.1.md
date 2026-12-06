@@ -1,6 +1,6 @@
 # Stellar Monitor Studio v1.0.1
 
-- **Enviar informações e animação** é o único envio de programação. O Studio orienta o cadastro do ESP32 antes de tentar transferir dados e verifica a disponibilidade do visor antes de pausar o serviço anterior.
+- A aba **Visor** tem três ações independentes. **Enviar só informações** aplica tema e tempos sem regravar o clipe. **Enviar só animação** troca o clipe e preserva a programação. **Enviar informações e animação** aplica os dois. O Studio orienta o cadastro do ESP32 antes de tentar transferir dados.
 - O firmware inclui o transporte STZ1 para reduzir o tamanho dos quadros RGB565 sem perda de pixels. A animação continua local no ESP32. O serviço usa STF1 quando conectado a firmware anterior compatível.
 - O serviço mede a latência do último quadro ao reservar espaço para a próxima transição e tenta restabelecer a conexão quando o transporte rejeita um quadro.
 

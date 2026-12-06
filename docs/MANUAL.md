@@ -79,6 +79,8 @@ Em **Visor → Programação**, o painel **Ciclo do visor** define tema e duraç
 | Controle | O que faz |
 | --- | --- |
 | **Enviar informações e animação** | Valida tema e animação. Grava a animação se o conteúdo for diferente, aplica os tempos e o tema e inicia o serviço. A confirmação das informações aguarda o primeiro quadro aceito pelo ESP32. |
+| **Enviar só informações** | Aplica o tema e os tempos usando a animação já gravada. Se o visor ainda não tiver uma animação, mantém as informações em exibição contínua. |
+| **Enviar só animação** | Grava ou confirma o clipe selecionado. Preserva o tema, os tempos e o estado anterior do serviço. |
 | **Calcular tamanho** | Converte os quadros no computador e mostra duração, quantidade de quadros e espaço ocupado. Pode ser usado com o visor desconectado. |
 | **Consultar serviço** | Mostra se a atualização em segundo plano está ativa. |
 | **Desativar segundo plano** | Para a atualização automática e libera a porta para testes manuais. |

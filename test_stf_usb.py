@@ -90,6 +90,13 @@ class UsbTest(unittest.TestCase):
             connect_sender(old, timeout=1, managed=True)
         self.assertEqual(old.writes, [b'?', b'&'])
 
+    def test_receiver_without_animation_can_send_information(self):
+        port = FakePort((PROBE_REPLY + b'\n', b'ANIM MANAGED 256\n', b'ANIM NONE\n',
+                         b'STF1 COMPACT 1024\n', b'ACK 1\n'))
+        sender = connect_sender(port, timeout=1, managed=True, compact=True)
+        self.assertFalse(sender.local_animation)
+        self.assertEqual(sender.send(Image.new('RGB', (240, 240)), timeout=1), 1)
+
     def test_compact_negotiation_transfers_only_the_lossless_packet(self):
         image = Image.new('RGB', (240, 240))
         packet = encode(image, compact=True)

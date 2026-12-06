@@ -38,6 +38,6 @@ Use `bash instalar.sh --sem-firmware` para instalar o aplicativo sem a etapa do 
 
 ## 4. Aplique a programação
 
-Em **Visor → Programação**, escolha um tema, uma animação e os tempos das duas fases. Clique em **Enviar informações e animação**. Depois da confirmação, o Studio pode ser fechado. O serviço de usuário continua ligado enquanto a sessão e o computador estiverem em execução.
+Em **Visor → Programação**, escolha um tema, uma animação e os tempos das duas fases. Clique em **Enviar informações e animação**. Para mudar só o tema e os tempos, use **Enviar só informações**. Para trocar apenas o clipe local, use **Enviar só animação**. Depois da confirmação, o Studio pode ser fechado. O serviço de usuário continua ligado enquanto a sessão e o computador estiverem em execução.
 
 Se estiver migrando de uma instalação antiga, você pode passar `--migrar-de "/caminho/da/pasta-antiga"`. Preserve a pasta anterior até o primeiro envio pela versão nova. Para liberar a porta para diagnóstico manual, use **Desativar segundo plano**.

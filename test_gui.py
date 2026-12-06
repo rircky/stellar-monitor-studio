@@ -328,6 +328,34 @@ def test_visor_programming():
             profile = Profile.load(library)
             assert profile.theme == 'tema_exemplo_glow.json'
             assert (profile.info_seconds, profile.animation_seconds) == (15, 8)
+
+            def wait_for_send(button):
+                deadline = monotonic() + 2
+                while button.instate(['disabled']) and monotonic() < deadline:
+                    root.update()
+                    sleep(0.02)
+                assert button.instate(['!disabled'])
+
+            install.reset_mock()
+            activate.reset_mock()
+            dialog.fps.set('inválido')
+            dialog.info_seconds.set('18')
+            dialog.info_button.invoke()
+            wait_for_send(dialog.info_button)
+            assert 'Informações e tempos aplicados.' in dialog.feedback.cget('text')
+            assert Profile.load(library).info_seconds == 18
+            install.assert_not_called()
+            activate.assert_called_once_with(library)
+
+            activate.reset_mock()
+            dialog.fps.set('8')
+            dialog.info_seconds.set('inválido')
+            dialog.animation_button.invoke()
+            wait_for_send(dialog.animation_button)
+            assert 'animação gravada no ESP32' in dialog.feedback.cget('text')
+            install.assert_called_once()
+            activate.assert_not_called()
+            assert Profile.load(library).info_seconds == 18
     root.destroy()
 
 
