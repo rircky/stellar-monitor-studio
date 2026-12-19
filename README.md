@@ -4,12 +4,12 @@ Editor de temas e monitor de sensores para o visor circular **GC9A01 de 240 × 2
 
 ## Instalação
 
-A versão **1.0.1** tem o mesmo código para os dois sistemas. Escolha o instalador em **Assets** na [release v1.0.1](https://github.com/rircky/stellar-monitor-studio/releases/tag/v1.0.1). Os links **Source code** da página contêm o projeto para desenvolvimento.
+Escolha o instalador em **Assets** da versão apropriada: [v1.0.1 estável (CachyOS / Arch)](https://github.com/rircky/stellar-monitor-studio/releases/tag/v1.0.1) ou [v1.0.2 (pré-release Bazzite)](https://github.com/rircky/stellar-monitor-studio/releases/tag/v1.0.2). Os links **Source code** da página contêm o projeto para desenvolvimento.
 
 | Seu sistema | Arquivo | O que o instalador faz |
 | --- | --- | --- |
 | **CachyOS / Arch Linux** | `stellar-monitor-studio-1.0.1-cachyos.tar.gz` | Instala o pacote e resolve as dependências com o pacman. Usa sudo somente para essa etapa. |
-| **Bazzite x86_64** | `stellar-monitor-studio-1.0.1-bazzite-x86_64.tar.gz` | Instala no perfil do usuário com Python, Tkinter e dependências incluídos. Roda sem sudo e sem adicionar pacotes à imagem do sistema. |
+| **Bazzite x86_64** | `stellar-monitor-studio-1.0.2-bazzite-x86_64.tar.gz` | Instala no perfil do usuário com Python, Tkinter e dependências incluídos. Instala offline sem sudo; pede sudo somente se for autorizada uma correção do grupo serial. Não modifica a imagem do sistema nem grava firmware por padrão. |
 
 Extraia o arquivo, abra um terminal na pasta extraída e execute:
 
@@ -21,6 +21,7 @@ Depois, abra **Stellar Monitor Studio** no menu de aplicativos. Na primeira conf
 
 - [Instalação passo a passo, cadastro e atualização de firmware](docs/INSTALACAO.md)
 - [Manual do usuário em PDF](docs/Manual-Stellar-Monitor-Studio-v1.0.1.pdf)
+- [Notas da versão 1.0.2](docs/RELEASE-1.0.2.md)
 - [Notas da versão 1.0.1](docs/RELEASE-1.0.1.md)
 
 ## Recursos

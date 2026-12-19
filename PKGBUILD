@@ -1,5 +1,5 @@
 pkgname=stellar-monitor-studio
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc='Editor de temas e programação do visor circular do Stellar Monitor Studio'
 arch=('any')
