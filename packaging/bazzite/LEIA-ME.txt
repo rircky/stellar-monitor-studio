@@ -1,39 +1,73 @@
-STELLAR MONITOR STUDIO 1.0.1 PARA BAZZITE x86_64
+STELLAR MONITOR STUDIO 1.0.2 — BAZZITE x86_64
+=============================================
 
-Entre no modo Desktop do Bazzite e extraia o arquivo. Na pasta extraída:
+Instalação offline, com Python 3.13.18, Tcl/Tk 9.0.5 + Xft,
+Pillow, PySerial, esptool e biblioteca de temas e animações incluídos.
+O runtime vem da release 20261208, verificada por SHA-256.
+
+INSTALAR
+1. Entre no Desktop do Bazzite e feche o Studio, caso esteja aberto.
+2. Extraia o arquivo e abra um terminal na pasta extraída.
+3. Execute sem sudo:
 
     bash instalar.sh
 
-O instalador usa a pasta de dados do seu usuário. Inclui Python 3.13,
-Tkinter, Pillow, PySerial, esptool, o manual e a biblioteca do Studio.
-Abra Stellar Monitor Studio pelo menu de aplicativos após a instalação.
-O ícone tem uma ação Manual do usuário. Os menus podem demorar alguns
-segundos para atualizar. Se estiver atualizando outra instalação,
-mantenha-a até clicar em Enviar informações e animação na versão instalada.
+É equivalente a bash instalar.sh --sem-firmware. O instalador não
+altera o firmware, a ESP, o bootloader ou a sessão gráfica por padrão.
+O pacote 1.0.1 (se existir) permanece no disco, sem ser sobrescrito.
+Dados anteriores (temas, animações, fontes, programação, cadastro USB)
+são reaproveitados. Defaults são copiados somente quando ausentes.
+
+O instalador valida o pacote, o runtime e o renderizador; copia tudo para
+bazzite/1.0.2; cria ou atualiza o menu; e guarda um backup antes de alterar
+os dados ou integrações. Quando já existe um serviço Stellar ativo, com a
+mesma biblioteca, programação e visor acessível, migra o ExecStart e aguarda
+a confirmação nativa do serviço. Não envia animações nem grava firmware
+nessa migração. Se o visor não estiver disponível, mantém o serviço anterior.
+
+USB — INTERVENÇÃO MÍNIMA
+* Se o visor já estiver cadastrado e acessível, não há pergunta nem sudo.
+* Se houver exatamente um ESP32 Espressif USB elegível e nenhum cadastro,
+  basta confirmar a identidade (não é feita seleção automática de múltiplos).
+* Se faltar permissão, o instalador solicita autorização e sudo somente
+  para incluir o usuário no grupo serial real (dialout/uucp). Antes disso,
+  cria backup de /etc/group e /etc/gshadow em /root/stellar-usb-backup-*;
+  evita duplicidade, preserva grupos administrativos e reverte em caso de erro.
+* Se a inclusão for necessária, encerre a sessão e entre novamente ou
+  reinicie por conta própria. Nenhuma reinicialização automática.
+* Se não houver ESP32, pode instalar de qualquer forma e cadastrá-lo depois
+  em Dispositivo -> Conexão. Se o fuser estiver ausente, confira o diagnóstico.
+* Uma instalação nova sem programação requer escolher o tema e usar a aba
+  Visor para enviar/programar e iniciar o serviço. Esse passo é mantido
+  deliberadamente para não enviar conteúdo a um dispositivo não confirmado.
 
 OPÇÕES
+    bash instalar.sh --sem-firmware           # padrão; sem flash
+    bash instalar.sh --permissoes             # autoriza ajuste se necessário; sudo ainda pode pedir senha
+    bash instalar.sh --cadastrar-unico        # autoriza cadastro apenas se houver exatamente um candidato
+    bash instalar.sh --sem-permissoes --sem-cadastro
+    bash instalar.sh --migrar-de "/pasta/antiga/com/studio.py"
+    bash instalar.sh --sem-migrar-servico
+    bash instalar.sh --restaurar              # retoma atalhos e serviço anteriores; dados atuais mantidos
+    bash instalar.sh --restaurar --backup "/pasta/do/backup"
 
-    bash instalar.sh --sem-firmware
+Firmware (somente explicitamente, com confirmação adicional e rotina de backup original):
     bash instalar.sh --com-firmware
-    bash instalar.sh --migrar-de "/caminho/da/versao/anterior"
+ou use Dispositivo e a ferramenta de atualização do Studio. Não é necessário
+atualizar a flash para corrigir o layout nem instalar esta versão.
 
-Cadastre o visor em Dispositivo → Conexão. Se ele já estiver cadastrado e acessível, o instalador oferece a atualização.
-Ela verifica o backup dos 4 MiB antes de tocar na flash e escreve apenas
-app0, preservando a partição da animação. Se a gravação falhar, o script
-tenta restaurar app0 usando essa cópia. Os backups anteriores são mantidos.
-
-O Bazzite deve permitir acesso ao dispositivo USB do usuário atual.
-As funções USB usam fuser, normalmente disponível em psmisc. Se o
-dispositivo ou essa ferramenta estiver indisponível, o aplicativo ainda
-pode ser instalado. Consulte Dispositivo → Conexão para conferir o USB.
-A instalação mantém as permissões USB e o serviço original do sistema.
-
-Atualização avulsa:
-    "${XDG_DATA_HOME:-$HOME/.local/share}/stellar-monitor-studio/bazzite/1.0.1/stellar-monitor-studio" --atualizar-firmware
-
-Backup:
+Local da aplicação:
+    ${XDG_DATA_HOME:-$HOME/.local/share}/stellar-monitor-studio/bazzite/1.0.2
+Dados do usuário: runtime/ (fora da pasta de versão).
+Backups de instalação: ${XDG_STATE_HOME:-$HOME/.local/state}/stellar-monitor-studio/installation-backups/
+Backups de permissões: /root/stellar-usb-backup-*
+Backups de firmware (somente quando for executada atualização explícita):
     ${XDG_STATE_HOME:-$HOME/.local/state}/stellar-monitor-studio/firmware-backups/
 
-O executável, o runtime e os recursos ficam na subpasta bazzite/1.0.1
-do diretório de dados do Studio. Seus temas, animações importadas e
-programação ficam em pastas de dados separadas.
+Restaurar não remove a V1.0.2 nem apaga dados pessoais atuais. Restaura as
+integrações anteriores e conserva a cópia dos dados e do cadastro. A remoção
+manual de permissões administrativas não faz parte do rollback do aplicativo;
+use o backup de grupos somente se precisar e se não houver mudanças posteriores.
+
+O manual PDF incluído é o manual da versão anterior; as novas instruções
+de instalação prevalecem neste LEIA-ME. As operações do editor foram preservadas.
