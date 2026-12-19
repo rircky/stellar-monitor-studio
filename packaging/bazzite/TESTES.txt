@@ -1,0 +1,24 @@
+Stellar Monitor Studio 1.0.2 — relatório de validação
+
+PASS — Manifesto SHA-256 do pacote 1.0.1 recebido.
+PASS — Runtime oficial Python 3.13.18 de 20261208 verificado pelo SHA-256
+       6e24eee2abe08fd5947b9ca12511eafdfc4bf26a78567e085c2e08cfd039d685.
+PASS — Importação de Tkinter, Pillow 13.0.0/FreeType, PySerial 3.5 e esptool 5.7.0.
+PASS — 20/20 temas de fábrica renderizados em 240x240; 20 animações legíveis.
+PASS — Fontes e tamanhos do visor, fallback empacotado e exportação de fontes.
+PASS — Sintaxe do instalador, helper serial e 30 módulos Python.
+PASS — Instalação limpa offline em diretórios XDG isolados (Linux x86_64).
+PASS — Reinstalação idempotente, atalho e biblioteca pessoal preservada.
+PASS — Restauração de integrações após duas instalações, mantendo dados pessoais.
+PASS (simulação) — cadastro seletivo, autorização única quando necessária,
+       ausência de sudo desnecessário, recusa de seleção ambígua, permissão
+       já concedida sem adição duplicada, migração de serviço sem flash.
+PASS — Firmware StellarReceiver.ino.bin idêntico ao pacote 1.0.1.
+
+Contexto: a RC1 com esse mesmo runtime e fallback de fontes foi validada
+pelo usuário em seu Bazzite Deck/BC250. Nesta etapa o instalador definitivo
+foi exercitado sem ESP32, sem sessão systemd gráfica real e sem sudo.
+A validação física da migração do serviço, da inclusão privilegiada no grupo
+serial e do novo pacote no Gaming Mode deve ser feita no Bazzite. A interface
+Tk completa do pacote novo não foi aberta no ambiente de compilação; o
+runtime e o aspecto visual já haviam passado no teste anterior do usuário.

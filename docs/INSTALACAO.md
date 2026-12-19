@@ -2,7 +2,7 @@
 
 ## 1. Identifique seu sistema
 
-Baixe o arquivo apropriado em **Assets** na [release v1.0.1](https://github.com/rircky/stellar-monitor-studio/releases/tag/v1.0.1). Extraia o conteúdo antes de iniciar. Você pode conferir o arquivo baixado com o `SHA256SUMS` publicado na release:
+Baixe o arquivo apropriado em **Assets** da [release v1.0.1 estável para CachyOS](https://github.com/rircky/stellar-monitor-studio/releases/tag/v1.0.1) ou da [pré-release v1.0.2 para Bazzite](https://github.com/rircky/stellar-monitor-studio/releases/tag/v1.0.2). Extraia o conteúdo antes de iniciar. Você pode conferir o arquivo baixado com o `SHA256SUMS` publicado na release:
 
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS
@@ -14,7 +14,7 @@ Use **stellar-monitor-studio-1.0.1-cachyos.tar.gz**. Abra um terminal na pasta e
 
 ### Bazzite x86_64
 
-Use **stellar-monitor-studio-1.0.1-bazzite-x86_64.tar.gz**. Entre no **modo Desktop**, abra um terminal na pasta extraída e rode `bash instalar.sh`. Python, Tkinter, Pillow, PySerial e esptool acompanham o instalador. O aplicativo fica no diretório de dados do seu usuário e aparece no menu do modo Desktop. Faça essa instalação sem sudo.
+Use **stellar-monitor-studio-1.0.2-bazzite-x86_64.tar.gz**. Entre no **modo Desktop**, abra um terminal na pasta extraída e rode `bash instalar.sh`. Python, Tkinter, Pillow, PySerial e esptool acompanham o instalador. O aplicativo fica no diretório de dados do seu usuário e aparece no menu do modo Desktop. Faça essa instalação sem sudo. Se necessário, o instalador pede autorização para cadastrar um único ESP32 detectado e ajustar o grupo serial com backup; somente o ajuste de grupo usa sudo. Após a inclusão no grupo, encerre a sessão e entre novamente. O firmware não é atualizado por padrão. A versão anterior e os dados pessoais são preservados. Para restaurar as integrações anteriores, execute `bash instalar.sh --restaurar`. Veja os detalhes em `LEIA-ME.txt` dentro do instalador.
 
 ## 2. Cadastre seu visor
 

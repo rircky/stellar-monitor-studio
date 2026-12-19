@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from font_library import EMBEDDED, FONTS_DIR, available_fonts, import_font, portable_theme
+from font_library import EMBEDDED, FONTS_DIR, available_fonts, get_font, import_font, portable_theme
 from theme import default, render
 
 
@@ -49,3 +49,13 @@ class FontLibraryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'fonte'):
             import_font(bad, folder=library)
         self.assertFalse(library.exists())
+
+    def test_bundled_fonts_without_system_or_user_library(self):
+        with patch('font_library.BUNDLED_FONTS_DIR', FONTS_DIR), patch('font_library.FONTS_DIR', self.root):
+            doc = default()
+            doc['objects'][0]['font'] = 'FiraSans-SemiBold.ttf'
+            self.assertIn('FiraSans-SemiBold.ttf', available_fonts({}))
+            face = get_font('FiraSans-SemiBold.ttf', 37, {})
+            self.assertEqual(face.size, 37)
+            self.assertEqual(face.getname()[0], 'Fira Sans')
+            self.assertIn('FiraSans-SemiBold.ttf', portable_theme(doc)[EMBEDDED])

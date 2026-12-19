@@ -44,16 +44,17 @@ if [[ "$platform" == ambas ]]; then
         install -m644 "$path" "$payload/app/defaults/fontes/$font"
     done
     cp packaging/bazzite/{runtime-requirements.txt,origem-python.txt} "$payload/licencas/"
-    cp packaging/bazzite/stellar-monitor-studio "$payload/"
-    cp packaging/bazzite/{instalar.sh,LEIA-ME.txt} "$bundle/"
+    cp packaging/bazzite/{stellar-monitor-studio,fontconfig-stellar.conf} "$payload/"
+    install -m755 packaging/bazzite/bazzite_usb_permissions.sh "$payload/app/"
+    cp packaging/bazzite/{instalar.sh,instalador.py,LEIA-ME.txt,TESTES.txt} "$bundle/"
 
-    runtime="$cache/cpython-3.13.18-20261201-x86_64.tar.gz"
-    url=https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.13.18%2B20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz
+    runtime="$cache/cpython-3.13.18-20261208-x86_64.tar.gz"
+    url=https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.13.18%2B20261208-x86_64-unknown-linux-gnu-install_only.tar.gz
     if [[ ! -f "$runtime" ]]; then
         curl -fLsS --retry 2 "$url" -o "$stage/runtime.tar.gz"
         mv -- "$stage/runtime.tar.gz" "$runtime"
     fi
-    printf '%s  %s\n' 6b9a3ca15bd1a14613d89ad374d7bd2e020e7a5ac7df2ad0159fd10d8605a182 "$runtime" |
+    printf '%s  %s\n' 6e24eee2abe08fd5947b9ca12511eafdfc4bf26a78567e085c2e08cfd039d685 "$runtime" |
         sha256sum --strict -c -
     tar -xzf "$runtime" -C "$payload"
     python="$payload/python/bin/python3"
@@ -68,7 +69,7 @@ if [[ "$platform" == ambas ]]; then
         esac
     done < <(find "$payload/python/bin" -maxdepth 1 -type f ! -name 'python*' -print0)
     find "$payload" -type d -name __pycache__ -prune -exec rm -rf -- {} +
-    (cd "$bundle" && find payload -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS)
+    (cd "$bundle" && find . -type f ! -path ./SHA256SUMS -printf "%P\0" | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS)
     tar -czf "$dist/$bazzite.tar.gz" -C "$stage" "$bazzite"
 fi
 (

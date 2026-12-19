@@ -57,7 +57,7 @@ class Studio:
         self.sim_overrides={}
         self.anim_start=time.monotonic()
         self.last_phases=()
-        root.title('Stellar Monitor Studio — V1.0.1')
+        root.title('Stellar Monitor Studio — V1.0.2')
         root.geometry('1260x810')
         root.minsize(1080,680)
         self.theme=default()

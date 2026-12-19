@@ -7,6 +7,7 @@ fi
 base=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 app="$base/app"
 python="$base/python/bin/python3"
+export FONTCONFIG_FILE="$base/fontconfig-stellar.conf"
 export PATH="$base/python/bin:$PATH:/usr/sbin"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONNOUSERSITE=1

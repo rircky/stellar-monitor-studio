@@ -15,6 +15,8 @@ from app_paths import ROOT
 
 LEGACY_FONTS = ('DejaVuSans.ttf', 'DejaVuSans-Bold.ttf', 'DejaVuSansMono.ttf')
 FONTS_DIR = ROOT / 'fontes'
+# Fallback para as fontes empacotadas, independente da distribuição.
+BUNDLED_FONTS_DIR = Path(__file__).resolve().parent / 'defaults' / 'fontes'
 EMBEDDED = 'fontes_embutidas'
 SUFFIXES = {'.ttf', '.otf'}
 
@@ -23,11 +25,18 @@ def is_font_name(name):
     return isinstance(name, str) and name == Path(name).name and Path(name).suffix.lower() in SUFFIXES
 
 
+def _font_paths(name, folder):
+    yield folder / name
+    if BUNDLED_FONTS_DIR != folder:
+        yield BUNDLED_FONTS_DIR / name
+
+
 def available_fonts(embedded, *, folder=None):
     folder = FONTS_DIR if folder is None else folder
     names = set(LEGACY_FONTS)
-    if folder.is_dir():
-        names.update(p.name for p in folder.iterdir() if p.is_file() and is_font_name(p.name))
+    for directory in (folder, BUNDLED_FONTS_DIR):
+        if directory.is_dir():
+            names.update(p.name for p in directory.iterdir() if p.is_file() and is_font_name(p.name))
     if isinstance(embedded, dict):
         names.update(name for name in embedded if is_font_name(name))
     return LEGACY_FONTS + tuple(sorted(names.difference(LEGACY_FONTS), key=str.casefold))
@@ -82,16 +91,28 @@ def get_font(name, size, embedded, *, folder=None):
                 return _embedded_font(embedded[name], size)
             except (OSError, ValueError, binascii.Error):
                 pass
-        try:
-            path = folder / name
-            if path.is_file():
-                return _file_font(str(path), size, path.stat().st_mtime_ns)
-        except OSError:
-            pass
+        for path in _font_paths(name, folder):
+            try:
+                if path.is_file():
+                    return _file_font(str(path), size, path.stat().st_mtime_ns)
+            except OSError:
+                pass
     try:
         return ImageFont.truetype(name if isinstance(name, str) else LEGACY_FONTS[0], size)
     except OSError:
-        return ImageFont.load_default()
+        fallback = ('DejaVuSans-Bold.ttf' if isinstance(name, str) and 'bold' in name.casefold()
+                    else 'DejaVuSansMono.ttf' if isinstance(name, str) and 'mono' in name.casefold()
+                    else LEGACY_FONTS[0])
+        for path in _font_paths(fallback, folder):
+            try:
+                if path.is_file():
+                    return _file_font(str(path), size, path.stat().st_mtime_ns)
+            except OSError:
+                pass
+        try:
+            return ImageFont.load_default(size=size)
+        except (TypeError, OSError):
+            return ImageFont.load_default()
 
 
 def portable_theme(theme, *, folder=None):
@@ -106,8 +127,11 @@ def portable_theme(theme, *, folder=None):
             continue
         if isinstance(existing.get(name), str):
             embedded[name] = existing[name]
-        elif (folder / name).is_file():
-            embedded[name] = base64.b64encode((folder / name).read_bytes()).decode('ascii')
+        else:
+            for path in _font_paths(name, folder):
+                if path.is_file():
+                    embedded[name] = base64.b64encode(path.read_bytes()).decode('ascii')
+                    break
     result = dict(theme)
     if embedded:
         result[EMBEDDED] = embedded
