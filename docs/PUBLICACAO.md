@@ -11,7 +11,7 @@
 1. Atualize as notas da versão e o manual quando houver mudança para o usuário.
 2. Rode os testes e gere os instaladores conforme o [guia técnico](ARQUITETURA.md).
 3. Abra **Releases → Draft a new release**, crie a tag da versão e aponte para o commit que foi testado.
-4. Cole as notas da versão. Anexe o instalador do CachyOS, o do Bazzite x86_64 e `SHA256SUMS`.
+4. Cole as notas da versão. Anexe os instaladores efetivamente validados para os sistemas contemplados na versão e `SHA256SUMS`. Para uma pré-release de um único sistema, mantenha o instalador estável do outro sistema na release anterior.
 5. Confira o nome de cada download e se as instruções de instalação descrevem aquela versão. Publique a release quando estiver pronta.
 
 Os arquivos **Source code** são gerados pelo GitHub. Os instaladores anexados aparecem em **Assets**. Cada usuário baixa o arquivo do seu sistema.
